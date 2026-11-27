@@ -103,7 +103,7 @@ a{color:var(--acc)}
 .tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#05070d;font-weight:700;border-color:transparent}
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;align-items:flex-start}
 .cards::-webkit-scrollbar{display:none}
-.card{flex:0 0 100%;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:220px}
+.card{flex:0 0 100%;min-width:0;overflow:hidden;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:220px}
 .card h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin:4px 0 8px}
 .card p{margin-bottom:10px;color:#dbe1f2}
 .card .lead{font-size:17px;color:var(--tx)}
@@ -168,3 +168,26 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
   .info-col{flex:1;min-width:0}
   .hero-card{height:72vh}
 }
+
+/* evidence, family tree, links */
+.ev{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.ev li{background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:14px}
+.ev li.ok{border-left:4px solid var(--grn)}
+.ev li.bad{border-left:4px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{padding:6px 10px;border-radius:99px;background:var(--panel2);font-size:13px;border:1px solid var(--line)}
+.chip em{color:var(--mut);font-style:normal;margin-left:4px}
+.links{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.links li{background:var(--panel2);border-radius:12px;padding:8px 12px;font-size:14px;overflow:hidden}
+.links a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links small{color:var(--mut)}
+.tree{list-style:none;position:relative;margin:6px 0 10px}
+.tree li{position:relative;margin-left:calc(var(--i) * 12px);padding:8px 12px;margin-bottom:6px;background:var(--panel2);border-radius:12px;border-left:3px solid var(--acc2);
+  animation:fade .3s ease both;animation-delay:calc(var(--i) * 60ms)}
+.tree li:last-child{border-left-color:var(--acc);background:#5eead41a}
+.tree small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.tree i{color:var(--mut);font-size:13px}
+.near{background:var(--panel2);border-radius:14px;padding:12px;margin-bottom:12px}
+.near > b{display:block;margin-bottom:8px}
+.gallery a{position:relative;display:block}
+.gallery a small{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font-size:10px;background:#000a;border-radius:0 0 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

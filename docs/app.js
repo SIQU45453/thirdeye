@@ -3,6 +3,8 @@
 // Precise mode (optional): photo is sent to Claude with the user's own API key.
 // Facts: Wikipedia + Wikidata (with links). Danger: hand-checked list in data/danger.json.
 
+import { visionWebDetect, decide, inatCheck, dangerByTaxa, RANK_NAME } from './engine.js';
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,8 +20,8 @@ const T = {
     pickTitle: 'Not sure. Which one looks like yours?', tKey: 'Essentials', tSafe: 'Safety', tStory: 'Story', tWhere: 'Where', tPics: 'Photos', tSrc: 'Sources',
     histTitle: 'Saved on this phone', packTitle: 'Morocco travel pack', packIntro: 'Works without internet once saved. Tap a number to call.',
     packSave: 'Save pack for offline', emergency: 'Emergency numbers', dangerAnimals: 'Animals to know', settings: 'Settings',
-    keyLabel: 'Claude API key (for Precise mode)', keyHelp: 'Stored only on this phone. Each precise photo is sent to Anthropic and costs about 1 to 2 US cents on your account. Get a key at console.anthropic.com.',
-    aboutAi: 'Free mode: an AI (ConvNeXt, 1000 classes) runs inside your phone. Photos never leave the phone.', clear: 'Clear saved data', ok: 'OK',
+    keyLabel: 'Google Cloud Vision API key', keyHelp: 'Stored only on this phone. Each photo is sent to Google Vision: 1000 free per month, then about 0.35 US cents each. In Google Cloud, restrict the key to the Vision API and to your GitHub Pages address.',
+    aboutAi: 'Without internet, a small offline backup model (1000 kinds of things) runs inside the phone.', clear: 'Clear saved data', ok: 'OK',
     loadingAi: 'Preparing the AI on your phone', aiReady: 'AI ready, works offline', aiFail: 'AI could not load', sure: 'Sure', probably: 'Probably', notSure: 'Not sure',
     byPhone: 'Phone AI (free)', byClaude: 'Claude (precise)', agree: 'Phone AI agrees', disagree: 'Phone AI guessed', size: 'Length', weight: 'Weight', life: 'Lifespan', height: 'Height',
     status: 'Conservation', danger: 'Dangerous', caution: 'Be careful', low: 'Low risk', none: 'No danger', unknown: 'Unknown',
@@ -28,7 +30,14 @@ const T = {
     readMore: 'Read more on Wikipedia', noStory: 'No history section found for this one.', noMap: 'No range map available.', noPics: 'No extra photos.',
     srcWiki: 'Text and photos', srcWd: 'Facts (size, status, map)', srcDanger: 'Danger levels and first aid', srcModel: 'Recognition',
     licence: 'Wikipedia text is CC BY-SA. Always check with locals or a doctor in an emergency.', saved: 'Saved on this phone', offline: 'Offline: showing saved info',
-    noInfo: 'No Wikipedia article found.', needKey: 'Add your Claude API key in Settings to use Precise mode.', claudeFail: 'Precise mode failed, using phone AI',
+    noInfo: 'No Wikipedia article found.', needKey: 'Add your Google Vision key in Settings to search the web. Using the offline backup.', searchFail: 'Web search failed, using offline backup',
+    modeWeb: 'Web search on', modeOff: 'No internet: offline backup', modeNoKey: 'Add Google Vision key (tap here)', step1: 'Searching the web for your photo…', step2: 'Checking sources…',
+    noMatch: 'No match found on the web.', checksAgree: 'checks agree', yourPick: 'Your choice', tWhy: 'Why?', tTree: 'Family', group: 'group', ruleFor: 'rule for',
+    evVision: 'Google found this name for matching photos', evPages: 'Named on web pages showing this photo', evBest: "Google's best guess agrees", evTree: 'Its own family was also found',
+    evInat: 'Real sightings on iNaturalist', evInatMiss: 'Not found on iNaturalist', evWiki: 'Has a Wikipedia article', whyTitle: 'Why we think so', googleSaid: 'Google best guess',
+    otherNames: 'Other names found', social: 'On social media', pagesTitle: 'Pages with this photo', treeTitle: 'Family tree', noTree: 'No family tree (not a living thing, or unknown).',
+    sightings: 'Sightings (iNaturalist)', nearSeen: 'sightings within 100 km of you', nearNone: 'No confirmed sightings within 100 km of you', nearNoGeo: 'Allow location to see sightings near you',
+    rangeMap: 'Range map', similarWeb: 'Similar photos on the web', offlineMode: 'Offline backup: the small phone model guessed this. Connect to internet for a web search.',
     thinking: 'Looking…', emptyHist: 'Nothing saved yet. Every result is saved here automatically.', packSaved: 'Saved for offline ✓', packSaving: 'Saving…',
     alsoMaybe: 'Could also be', lookalikes: 'Look-alikes', cleared: 'Cleared', iucn: { LC: 'Least concern', NT: 'Near threatened', VU: 'Vulnerable', EN: 'Endangered', CR: 'Critically endangered', EW: 'Extinct in the wild', EX: 'Extinct', DD: 'Data deficient' },
   },
@@ -37,8 +46,8 @@ const T = {
     pickTitle: 'Pas sûr. Lequel ressemble au vôtre ?', tKey: 'Essentiel', tSafe: 'Sécurité', tStory: 'Histoire', tWhere: 'Où', tPics: 'Photos', tSrc: 'Sources',
     histTitle: 'Enregistré sur ce téléphone', packTitle: 'Pack voyage Maroc', packIntro: 'Fonctionne sans internet une fois enregistré. Touchez un numéro pour appeler.',
     packSave: 'Enregistrer pour hors-ligne', emergency: "Numéros d'urgence", dangerAnimals: 'Animaux à connaître', settings: 'Réglages',
-    keyLabel: 'Clé API Claude (pour le mode précis)', keyHelp: "Gardée uniquement sur ce téléphone. Chaque photo précise est envoyée à Anthropic et coûte environ 1 à 2 centimes de dollar. Clé sur console.anthropic.com.",
-    aboutAi: 'Mode gratuit : une IA (ConvNeXt, 1000 classes) tourne dans votre téléphone. Les photos ne quittent pas le téléphone.', clear: 'Effacer les données', ok: 'OK',
+    keyLabel: 'Clé API Google Cloud Vision', keyHelp: 'Gardée uniquement sur ce téléphone. Chaque photo est envoyée à Google Vision : 1000 gratuites par mois, puis environ 0,35 centime de dollar. Dans Google Cloud, limitez la clé à l\'API Vision et à votre adresse GitHub Pages.',
+    aboutAi: 'Sans internet, un petit modèle de secours (1000 sortes de choses) tourne dans le téléphone.', clear: 'Effacer les données', ok: 'OK',
     loadingAi: "Préparation de l'IA sur le téléphone", aiReady: 'IA prête, fonctionne hors-ligne', aiFail: "L'IA n'a pas pu se charger", sure: 'Sûr', probably: 'Probablement', notSure: 'Pas sûr',
     byPhone: 'IA du téléphone (gratuit)', byClaude: 'Claude (précis)', agree: "L'IA du téléphone est d'accord", disagree: "L'IA du téléphone pensait", size: 'Longueur', weight: 'Poids', life: 'Durée de vie', height: 'Hauteur',
     status: 'Conservation', danger: 'Dangereux', caution: 'Prudence', low: 'Risque faible', none: 'Sans danger', unknown: 'Inconnu',
@@ -47,7 +56,14 @@ const T = {
     readMore: 'Lire la suite sur Wikipédia', noStory: "Pas de section historique trouvée.", noMap: 'Pas de carte de répartition.', noPics: 'Pas d\'autres photos.',
     srcWiki: 'Texte et photos', srcWd: 'Faits (taille, statut, carte)', srcDanger: 'Niveaux de danger et premiers secours', srcModel: 'Reconnaissance',
     licence: 'Texte Wikipédia sous CC BY-SA. En urgence, vérifiez toujours auprès des habitants ou d\'un médecin.', saved: 'Enregistré sur ce téléphone', offline: 'Hors-ligne : infos enregistrées',
-    noInfo: 'Aucun article Wikipédia trouvé.', needKey: 'Ajoutez votre clé API Claude dans Réglages pour le mode précis.', claudeFail: "Mode précis en échec, IA du téléphone utilisée",
+    noInfo: 'Aucun article Wikipédia trouvé.', needKey: 'Ajoutez votre clé Google Vision dans Réglages pour chercher sur le web. Secours hors-ligne utilisé.', searchFail: 'Recherche web en échec, secours hors-ligne utilisé',
+    modeWeb: 'Recherche web activée', modeOff: 'Pas d\'internet : secours hors-ligne', modeNoKey: 'Ajoutez la clé Google Vision (touchez ici)', step1: 'Recherche de votre photo sur le web…', step2: 'Vérification des sources…',
+    noMatch: 'Aucune correspondance sur le web.', checksAgree: 'vérifications d\'accord', yourPick: 'Votre choix', tWhy: 'Pourquoi ?', tTree: 'Famille', group: 'groupe', ruleFor: 'règle pour',
+    evVision: 'Google a trouvé ce nom pour des photos semblables', evPages: 'Nommé sur des pages qui montrent cette photo', evBest: 'La meilleure supposition de Google est d\'accord', evTree: 'Sa propre famille a aussi été trouvée',
+    evInat: 'Observations réelles sur iNaturalist', evInatMiss: 'Introuvable sur iNaturalist', evWiki: 'A un article Wikipédia', whyTitle: 'Pourquoi on le pense', googleSaid: 'Supposition de Google',
+    otherNames: 'Autres noms trouvés', social: 'Sur les réseaux sociaux', pagesTitle: 'Pages avec cette photo', treeTitle: 'Arbre de famille', noTree: 'Pas d\'arbre de famille (pas un être vivant, ou inconnu).',
+    sightings: 'Observations (iNaturalist)', nearSeen: 'observations à moins de 100 km de vous', nearNone: 'Aucune observation confirmée à moins de 100 km', nearNoGeo: 'Autorisez la position pour voir les observations proches',
+    rangeMap: 'Carte de répartition', similarWeb: 'Photos semblables sur le web', offlineMode: 'Secours hors-ligne : le petit modèle du téléphone a deviné. Connectez-vous pour une recherche web.',
     thinking: 'Analyse…', emptyHist: 'Rien encore. Chaque résultat est enregistré ici automatiquement.', packSaved: 'Enregistré hors-ligne ✓', packSaving: 'Enregistrement…',
     alsoMaybe: 'Peut-être aussi', lookalikes: 'Espèces ressemblantes', cleared: 'Effacé', iucn: { LC: 'Préoccupation mineure', NT: 'Quasi menacé', VU: 'Vulnérable', EN: 'En danger', CR: 'En danger critique', EW: "Éteint à l'état sauvage", EX: 'Éteint', DD: 'Données insuffisantes' },
   },
@@ -183,44 +199,6 @@ const cap1 = (x) => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;
 const prettyLabel = (label) => cap1(label.split(',')[0].trim());
 const isAnimalIdx = (i) => i >= 0 && i <= 397;
 
-/* ---------------- precise mode (Claude, user's own key) ---------------- */
-const CLAUDE_SCHEMA = {
-  type: 'object', additionalProperties: false,
-  properties: {
-    identifiable: { type: 'boolean' },
-    common_name: { type: 'string' },
-    scientific_name: { type: 'string' },
-    wikipedia_title_en: { type: 'string' },
-    category: { type: 'string', enum: ['animal', 'plant', 'fungus', 'object', 'food', 'place', 'person', 'other'] },
-    confidence: { type: 'integer' },
-    danger_level: { type: 'string', enum: ['danger', 'caution', 'low', 'none', 'unknown'] },
-    danger_reason: { type: 'string' },
-    look_alikes: { type: 'array', items: { type: 'string' } },
-  },
-  required: ['identifiable', 'common_name', 'scientific_name', 'wikipedia_title_en', 'category', 'confidence', 'danger_level', 'danger_reason', 'look_alikes'],
-};
-async function askClaude(dataUrl, phoneGuesses) {
-  const key = store.get('te_key', '');
-  if (!key) throw new Error('nokey');
-  const { Anthropic } = await import('./vendor/anthropic-sdk.mjs');
-  const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
-  const req = {
-    model: 'claude-opus-5-5', max_tokens: 2000,
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: CLAUDE_SCHEMA } },
-    system: 'You identify the main subject of a phone photo for a traveler app. Be precise (species level for animals and plants when visible) and honest: if the photo is unclear, lower confidence (0-100) and list look-alikes, never invent. wikipedia_title_en must be the exact English Wikipedia article title. danger_level is general guidance for a person meeting it (bites, stings, venom, poison when eaten); use "unknown" if you cannot tell. Answer danger_reason in ' + (lang === 'fr' ? 'French' : 'English') + ', one or two short sentences.',
-    messages: [{ role: 'user', content: [
-      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: dataUrl.split(',')[1] } },
-      { type: 'text', text: 'Identify the main subject. An on-device classifier guessed: ' + phoneGuesses.map((g) => `${prettyLabel(g.label)} (${Math.round(g.score * 100)}%)`).join(', ') + '. It may be wrong.' },
-    ] }],
-  };
-  let msg;
-  try { msg = await client.beta.messages.create({ ...req, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }); }
-  catch (e) { if (e?.status === 400) msg = await client.messages.create(req); else throw e; }
-  if (msg.stop_reason === 'refusal') throw new Error('refused');
-  const text = msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-  return JSON.parse(text);
-}
-
 /* ---------------- facts: Wikipedia + Wikidata ---------------- */
 const WD_UNITS = { Q11570: 'kg', Q41803: 'g', Q11573: 'm', Q174728: 'cm', Q174789: 'mm', Q577: 'yr', Q573: 'days', Q11574: 's', Q100995: 'lb', Q218593: 'in', Q3710: 'ft', Q828224: 'km' };
 const IUCN = { Q211005: 'LC', Q719675: 'NT', Q278113: 'VU', Q11394: 'EN', Q219127: 'CR', Q239509: 'EW', Q237350: 'EX', Q3245245: 'DD' };
@@ -290,70 +268,98 @@ async function loadInfo(enTitle) {
 
 /* ---------------- danger list ---------------- */
 let DANGER = null;
-const dangerP = fetch('./data/danger.json').then((r) => r.json()).then((d) => (DANGER = d)).catch(() => (DANGER = { classes: {}, firstAid: {} }));
+const dangerP = fetch('./data/danger.json').then((r) => r.json()).then((d) => (DANGER = d)).catch(() => (DANGER = { classes: {}, firstAid: {}, rules: [] }));
+
+/* ---------------- location (optional, for "seen near you") ---------------- */
+let geoCache = store.get('te_geo', null);
+function getGeo() {
+  if (geoCache && Date.now() - geoCache.ts < 6 * 3600e3) return Promise.resolve(geoCache);
+  return new Promise((ok) => {
+    if (!navigator.geolocation) return ok(null);
+    navigator.geolocation.getCurrentPosition((p) => { geoCache = { lat: +p.coords.latitude.toFixed(2), lng: +p.coords.longitude.toFixed(2), ts: Date.now() }; store.set('te_geo', geoCache); ok(geoCache); },
+      () => ok(null), { timeout: 5000, maximumAge: 3600e3 });
+  });
+}
 
 /* ---------------- identify flow ---------------- */
-let current = null; // { photo, thumb, guesses, claude, choice, info, danger }
+let current = null;
 async function identify(dataUrl) {
   document.body.classList.add('scanning');
-  current = { id: Date.now(), photo: dataUrl, thumb: await thumb(dataUrl), guesses: [], claude: null };
-  resetResult(dataUrl);
-  show('res');
+  current = { id: Date.now(), photo: dataUrl, thumb: await thumb(dataUrl), guesses: [], web: null };
+  resetResult(dataUrl); show('res');
   $('#resName').textContent = t('thinking');
-  let guesses = [];
-  try { guesses = await classify(dataUrl); } catch (e) { toast(t('aiFail')); }
-  current.guesses = guesses;
-  const wantPrecise = $('#preciseChk').checked;
-  if (wantPrecise) {
-    try { current.claude = await askClaude(dataUrl, guesses); }
-    catch (e) { toast(e.message === 'nokey' ? t('needKey') : t('claudeFail') + (e.message ? ` (${e.message.slice(0, 60)})` : ''), 4000); }
-  }
-  document.body.classList.remove('scanning');
   await dangerP;
-  const c = current.claude;
-  if (c && c.identifiable && c.wikipedia_title_en) {
-    await choose({ source: 'claude', title: c.wikipedia_title_en, name: c.common_name, score: (c.confidence || 0) / 100 });
-  } else if (guesses.length) {
-    const g = guesses[0];
-    await choose({ source: 'phone', idx: g.idx, title: labelToTitle(g.label), name: prettyLabel(g.label), score: g.score });
-  } else {
-    $('#resName').textContent = t('aiFail');
-  }
+  const key = store.get('te_gkey', '');
+  const online = navigator.onLine && key;
+  if (online) {
+    try {
+      $('#sureWho').textContent = t('step1');
+      const geoP = getGeo();
+      const web = await visionWebDetect(dataUrl, key);
+      $('#sureWho').textContent = t('step2');
+      const d = await decide(web, { lang, geo: await geoP, rules: DANGER.rules || [] });
+      document.body.classList.remove('scanning');
+      if (d.winner) { current.d = slimDecision(d); return choose(candToChoice(d.winner)); }
+      toast(t('noMatch'), 4000);
+    } catch (e) { toast(t('searchFail') + ' (' + String(e.message || e).slice(0, 80) + ')', 5000); }
+  } else if (!key) toast(t('needKey'), 4000);
+  // offline backup: the small phone model
+  try {
+    current.guesses = await classify(dataUrl);
+    const g = current.guesses[0];
+    document.body.classList.remove('scanning');
+    return choose({ source: 'phone', idx: g.idx, title: labelToTitle(g.label), name: prettyLabel(g.label), score: g.score });
+  } catch { document.body.classList.remove('scanning'); $('#resName').textContent = t('aiFail'); }
 }
+// keep only what we need to show and save
+function slimDecision(d) {
+  const c = (x) => x && ({ qid: x.qid, name: x.name, label: x.label, sci: x.sci, enTitle: x.enTitle, score: x.score, confidence: x.confidence, checks: x.checks, checksMax: x.checksMax, ev: x.ev, tree: x.tree, alias: x.alias, isParentOf: x.isParentOf });
+  return { winner: c(d.winner), cands: d.cands.map(c), inat: d.inat, danger: d.danger, best: d.best,
+    pages: d.pages.slice(0, 12).map((p) => ({ url: p.url, title: (p.pageTitle || '').replace(/<[^>]+>/g, '') })),
+    social: (d.social || []).slice(0, 8).map((p) => ({ url: p.url, title: (p.pageTitle || '').replace(/<[^>]+>/g, '') })), similar: d.similar };
+}
+const candToChoice = (c) => ({ source: 'web', qid: c.qid, title: c.enTitle || c.name, name: cap1(c.label || c.name), sci: c.sci, score: c.confidence ?? 0 });
 
 async function choose(choice) {
   current.choice = choice;
   renderTrust();
   $('#resName').textContent = choice.name;
-  const info = await loadInfo(choice.title).catch(() => null);
+  let info = await loadInfo(choice.title).catch(() => null);
   current.info = info;
+  // if the user picked another candidate, refresh the cross-checks for it
+  if (choice.source === 'web' && current.d && choice.qid !== current.d.winner.qid) {
+    const c = current.d.cands.find((x) => x.qid === choice.qid);
+    current.d.inat = c?.sci ? await inatCheck(c.sci, lang, geoCache) : null;
+    current.d.danger = c?.sci ? dangerByTaxa(DANGER.rules, [c.sci, ...(c.tree || []).map((a) => a.name)]) : null;
+  }
   current.danger = dangerFor(choice);
   renderResult();
   saveHistory();
 }
 
 function dangerFor(choice) {
+  if (choice.source === 'web') {
+    const d = current.d?.danger;
+    const cand = current.d?.cands.find((x) => x.qid === choice.qid) || {};
+    const living = cand.sci || (cand.tree || []).length;
+    if (d) return { level: d.level, why: d.why, aid: d.aid, checked: true, matched: d.matched };
+    return living ? { level: 'unknown', why: { en: T.en.noDanger, fr: T.fr.noDanger }, checked: true, nolist: true } : { level: 'none', object: true };
+  }
   if (choice.source === 'phone' && isAnimalIdx(choice.idx)) {
     const d = DANGER.classes[String(choice.idx)];
-    return d ? { ...d, checked: true } : { level: 'unknown', why: { en: t('noDanger'), fr: T.fr.noDanger }, checked: true, nolist: true };
+    return d ? { ...d, checked: true } : { level: 'unknown', why: { en: T.en.noDanger, fr: T.fr.noDanger }, checked: true, nolist: true };
   }
-  if (choice.source === 'phone') return { level: 'none', object: true };
-  // Claude choice: if the phone AI's top guess is the same animal, prefer the checked list
-  const g = current.guesses.find((x) => isAnimalIdx(x.idx) && labelToTitle(x.label).toLowerCase() === choice.title.toLowerCase());
-  if (g && DANGER.classes[String(g.idx)]) return { ...DANGER.classes[String(g.idx)], checked: true };
-  const c = current.claude;
-  if (c?.category !== 'animal' && c?.category !== 'plant' && c?.category !== 'fungus') return { level: c?.danger_level || 'none', object: c?.danger_level === 'none', why: { [lang]: c?.danger_reason }, ai: true };
-  return { level: c?.danger_level || 'unknown', why: { [lang]: c?.danger_reason }, ai: true };
+  return { level: 'none', object: true };
 }
 
 /* ---------------- rendering ---------------- */
 function resetResult(photo) {
-  $('#userPhoto').src = photo; $('#heroImg').removeAttribute('src'); $('#heroBg').style.backgroundImage = `url(${photo})`;
+  $('#userPhoto').src = photo; $('#userPhoto').classList.remove('hidden'); $('#heroImg').removeAttribute('src'); $('#heroBg').style.backgroundImage = `url(${photo})`;
   $('#dangerBadge').textContent = ''; $('#dangerBadge').className = 'badge'; $('#resSci').textContent = '';
   $('#pick').classList.add('hidden'); $('#ringTxt').textContent = '–'; $('#ringFg').style.strokeDasharray = '0 100'; $('#sureTxt').textContent = '…'; $('#sureWho').textContent = '';
-  $$('.card').forEach((c) => (c.innerHTML = '<div class="skel"></div>'));
-  selectTab('t-key', false);
+  resetCards(); selectTab('t-key', false);
 }
+function resetCards() { $$('.card').forEach((c) => (c.innerHTML = '<div class="skel"></div>')); $('#heroImg').removeAttribute('src'); }
 function sureWord(score) { return score >= 0.6 ? t('sure') : score >= 0.3 ? t('probably') : t('notSure'); }
 function renderTrust() {
   const ch = current.choice; const pct = Math.round(ch.score * 100);
@@ -361,38 +367,38 @@ function renderTrust() {
   $('#ringFg').style.strokeDasharray = `${pct} 100`;
   $('#ringFg').style.stroke = ch.score >= 0.6 ? 'var(--grn)' : ch.score >= 0.3 ? 'var(--org)' : 'var(--red)';
   $('#sureTxt').textContent = sureWord(ch.score);
-  let who = ch.source === 'claude' ? t('byClaude') : t('byPhone');
-  if (ch.source === 'claude' && current.guesses[0]) {
-    const g = current.guesses[0]; const same = labelToTitle(g.label).toLowerCase() === ch.title.toLowerCase();
-    who += ' · ' + (same ? t('agree') : `${t('disagree')} « ${prettyLabel(g.label)} »`);
-  }
-  $('#sureWho').textContent = who;
-  // low confidence: let the user compare
-  const showPick = ch.source === 'phone' ? current.guesses[0]?.score < 0.6 : (current.claude?.confidence ?? 100) < 60;
+  const w = current.d?.winner;
+  $('#sureWho').textContent = ch.source === 'web' ? (w && ch.qid === w.qid ? `${w.checks}/${w.checksMax} ${t('checksAgree')}` : t('yourPick')) : ch.source === 'phone' ? t('byPhone') : t('checked');
+  const showPick = ch.source === 'web' ? (current.d?.winner?.confidence ?? 1) < 0.6 && current.d.cands.length > 1 : ch.source === 'phone' && current.guesses[0]?.score < 0.6;
   if (showPick) renderPick(); else $('#pick').classList.add('hidden');
 }
 async function renderPick() {
-  const opts = current.choice.source === 'claude'
-    ? [{ source: 'claude', title: current.claude.wikipedia_title_en, name: current.claude.common_name, score: current.claude.confidence / 100 }, ...(current.claude.look_alikes || []).slice(0, 2).map((n) => ({ source: 'claude-alt', title: n, name: n, score: 0 }))]
+  const opts = current.d && current.choice.source === 'web'
+    ? current.d.cands.filter((c) => !(c.isParentOf || []).length).slice(0, 3).map(candToChoice)
     : current.guesses.slice(0, 3).map((g) => ({ source: 'phone', idx: g.idx, title: labelToTitle(g.label), name: prettyLabel(g.label), score: g.score }));
+  if (opts.length < 2) return $('#pick').classList.add('hidden');
   const grid = $('#pickGrid'); $('#pick').classList.remove('hidden');
-  grid.innerHTML = opts.map((o, i) => `<button data-i="${i}" class="${o.title === current.choice.title ? 'on' : ''}"><img alt=""><span>${esc(o.name)}${o.score ? ` <em>${Math.round(o.score * 100)}%</em>` : ''}</span></button>`).join('');
+  grid.innerHTML = opts.map((o, i) => `<button data-i="${i}" class="${o.title === current.choice.title ? 'on' : ''}"><img alt=""><span>${esc(o.name)}</span></button>`).join('');
   grid.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    const o = opts[+b.dataset.i]; if (o.source === 'claude-alt') o.source = 'claude';
+    const o = { ...opts[+b.dataset.i] }; if (o.source === 'web' && o.qid !== current.d.winner.qid) o.score = current.choice.score;
     grid.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     resetCards(); choose(o);
   }));
   opts.forEach(async (o, i) => { const s = await summary('en', o.title); const img = grid.querySelector(`[data-i="${i}"] img`); if (s?.thumbnail && img) img.src = s.thumbnail.source; });
 }
-function resetCards() { $$('.card').forEach((c) => (c.innerHTML = '<div class="skel"></div>')); $('#heroImg').removeAttribute('src'); }
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const EVTXT = (e) => ({
+  vision: t('evVision'), pages: `${t('evPages')} (${e.n})`, best: t('evBest'), tree: `${t('evTree')}: ${(e.names || []).join(', ')}`,
+  inat: `${t('evInat')} (${(e.obs || 0).toLocaleString(lang)})`, 'inat-miss': t('evInatMiss'), wiki: t('evWiki'),
+}[e.k]);
 
 function renderResult() {
   const { info, danger, choice } = current;
+  const d = current.d; const cand = d?.cands.find((x) => x.qid === choice.qid);
   const P = info ? (info.page[lang] || info.page.en) : null;
-  // hero
   if (info?.image) { $('#heroImg').src = info.image; $('#heroBg').style.backgroundImage = `url(${info.image})`; }
-  $('#resName').textContent = P?.title && lang === 'fr' ? P.title : choice.name;
-  $('#resSci').textContent = info?.sci || current.claude?.scientific_name || P?.desc || '';
+  $('#resName').textContent = cap1(lang === 'fr' && info?.page?.fr ? info.page.fr.title : (d?.inat?.common && choice.source === 'web' ? d.inat.common : choice.name));
+  $('#resSci').textContent = info?.sci || choice.sci || P?.desc || '';
   const b = $('#dangerBadge'); b.className = 'badge lv-' + danger.level;
   b.textContent = danger.object ? '' : ({ danger: '⚠ ', caution: '! ', low: '✓ ', none: '✓ ', unknown: '? ' }[danger.level] + t(danger.level));
 
@@ -401,12 +407,11 @@ function renderResult() {
   const factHtml = [['size', f.size], ['weight', f.weight], ['height', f.height], ['life', f.life]].filter((x) => x[1])
     .map(([k, v]) => `<div class="fact"><small>${t(k)}</small><b>${esc(v)}</b></div>`).join('');
   const iucnHtml = info?.iucn ? `<div class="fact"><small>${t('status')} (IUCN)</small><b><span class="iucn" style="background:${IUCN_COLOR[info.iucn]};color:#05070d">${info.iucn}</span> ${esc(t('iucn')[info.iucn])}</b></div>` : '';
-  const alts = choice.source === 'phone' ? current.guesses.slice(1, 4).filter((g) => g.score > 0.05) : (current.claude?.look_alikes || []).map((n) => ({ label: n }));
+  const obsHtml = d?.inat?.found ? `<div class="fact"><small>${t('sightings')}</small><b>${d.inat.obs.toLocaleString(lang)}</b></div>` : '';
   $('#t-key').innerHTML = P ? `
     <h3>${esc(P.desc || t('tKey'))}</h3>
     <p class="lead">${esc(P.extract)}</p>
-    ${factHtml || iucnHtml ? `<div class="facts">${iucnHtml}${factHtml}</div>` : ''}
-    ${alts.length ? `<p class="muted small">${choice.source === 'phone' ? t('alsoMaybe') : t('lookalikes')}: ${alts.map((g) => esc(prettyLabel(g.label)) + (g.score ? ` (${Math.round(g.score * 100)}%)` : '')).join(', ')}</p>` : ''}
+    ${factHtml || iucnHtml || obsHtml ? `<div class="facts">${iucnHtml}${factHtml}${obsHtml}</div>` : ''}
     <a class="more" href="${esc(P.url)}" target="_blank" rel="noopener">${t('readMore')} ↗</a>`
     : `<p>${t('noInfo')}</p>`;
 
@@ -416,25 +421,52 @@ function renderResult() {
   const calls = (danger.level === 'danger' || danger.level === 'caution') ? `<div class="call"><a href="tel:15">📞 15</a><a href="tel:112">📞 112</a>${aidKey === 'scorpion' || aidKey === 'snake' ? '<a href="tel:0801000180">☠ 0801 000 180</a>' : ''}</div>` : '';
   $('#t-safe').innerHTML = danger.object ? `<div class="safety lv-none"><div class="big">✓</div><p>${t('objectSafe')}</p></div>` : `
     <div class="safety lv-${danger.level}"><div class="big">${t(danger.level)}</div><p>${esc(why)}</p>
-      <small class="muted">${danger.ai ? '🤖 ' + t('dangerAiOnly') : '✔ ' + t('checked')}</small></div>
+      <small class="muted">✔ ${t('checked')}${danger.matched ? ` · ${t('ruleFor')} <i>${esc(danger.matched)}</i>` : ''}</small></div>
     ${aid ? `<div class="aid"><h3>${t('whatToDo')}</h3><p>${esc(aid)}</p>${calls}</div>` : calls}
     ${P?.dangerTxt?.[0] ? `<div class="story-sec"><h4>${esc(P.dangerTxt[0].head)}</h4><p>${esc(P.dangerTxt[0].body)}</p></div>` : ''}`;
 
+  // why we think so (evidence)
+  if (d) {
+    const ev = (cand?.ev || []).map((e) => `<li class="${e.w > 0 ? 'ok' : e.k === 'inat-miss' ? 'bad' : ''}">${e.w > 0 ? '✔' : e.k === 'inat-miss' ? '✖' : '•'} ${esc(EVTXT(e))}</li>`).join('');
+    const others = d.cands.filter((c) => c.qid !== choice.qid).slice(0, 5).map((c) => `<span class="chip">${esc(cap1(c.label || c.name))} <em>${(c.isParentOf || []).length ? t('group') : Math.round((c.score / d.cands[0].score) * 100) + '%'}</em></span>`).join('');
+    const pg = d.pages.slice(0, 8).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || host(p.url))}</a><small>${esc(host(p.url))}</small></li>`).join('');
+    const so = (d.social || []).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || host(p.url))}</a><small>${esc(host(p.url))}</small></li>`).join('');
+    $('#t-why').innerHTML = `<h3>${t('whyTitle')}</h3><ul class="ev">${ev}</ul>
+      ${d.best?.length ? `<p class="muted small">${t('googleSaid')}: « ${esc(d.best.join(', '))} »</p>` : ''}
+      ${others ? `<h3>${t('otherNames')}</h3><div class="chips">${others}</div>` : ''}
+      ${so ? `<h3>${t('social')}</h3><ul class="links">${so}</ul>` : ''}
+      ${pg ? `<h3>${t('pagesTitle')}</h3><ul class="links">${pg}</ul>` : ''}`;
+  } else {
+    $('#t-why').innerHTML = `<div class="warn">${t('offlineMode')}</div>` + (current.guesses.length ? `<ul class="ev">${current.guesses.slice(0, 4).map((g) => `<li>• ${esc(prettyLabel(g.label))} ${Math.round(g.score * 100)}%</li>`).join('')}</ul>` : '');
+  }
+
+  // family tree
+  const tree = (cand?.tree || []).filter((a) => a.rank >= 1 && a.rank <= 8 && Number.isInteger(a.rank));
+  $('#t-tree').innerHTML = tree.length ? `<h3>${t('treeTitle')}</h3><ol class="tree">${tree.map((a, i) => `<li style="--i:${i}"><small>${RANK_NAME[a.rank][lang === 'fr' ? 1 : 0]}</small><b>${esc(cap1(a.label || a.name))}</b> <i>${esc(a.name)}</i></li>`).join('')}</ol>
+    <p class="muted small">Wikidata</p>` : `<p class="muted">${t('noTree')}</p>`;
+
+  // near you (iNaturalist) + range map + habitat
+  const inat = d?.inat;
+  const nearHtml = inat?.found ? `<div class="near"><b>${inat.near != null ? (inat.near ? `${inat.near.toLocaleString(lang)} ${t('nearSeen')}` : t('nearNone')) : t('nearNoGeo')}</b>
+      ${inat.nearPhotos?.length ? `<div class="gallery">${inat.nearPhotos.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.src)}" alt="" loading="lazy"><small>${esc(o.place || '')} ${esc(o.date || '')}</small></a>`).join('')}</div>` : ''}
+      <a class="more" href="${esc(inat.url)}" target="_blank" rel="noopener">iNaturalist ↗</a></div>` : '';
+  $('#t-where').innerHTML = (nearHtml + (info?.rangeMap ? `<h3>${t('rangeMap')}</h3><img class="map" src="${esc(info.rangeMap)}" alt="range map" loading="lazy">` : '') +
+    (P?.where?.length ? P.where.map((s) => `<div class="story-sec"><h4>${esc(s.head)}</h4><p>${esc(s.body)}</p></div>`).join('') : '')) || `<p class="muted">${t('noMap')}</p>`;
+
   // story
   $('#t-story').innerHTML = P?.story?.length ? P.story.map((s) => `<div class="story-sec"><h4>${esc(s.head)}</h4><p>${esc(s.body)}</p></div>`).join('') + `<a class="more" href="${esc(P.url)}" target="_blank" rel="noopener">${t('readMore')} ↗</a>` : `<p class="muted">${t('noStory')}</p>`;
-  // where
-  $('#t-where').innerHTML = (info?.rangeMap ? `<img class="map" src="${esc(info.rangeMap)}" alt="range map" loading="lazy">` : '') +
-    (P?.where?.length ? P.where.map((s) => `<div class="story-sec"><h4>${esc(s.head)}</h4><p>${esc(s.body)}</p></div>`).join('') : '') ||
-    `<p class="muted">${t('noMap')}</p>`;
-  // photos
-  $('#t-pics').innerHTML = info?.gallery?.length ? `<div class="gallery">${info.gallery.map((g) => `<a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(g.title)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="" loading="lazy"></a>`).join('')}</div>` : `<p class="muted">${t('noPics')}</p>`;
+  // photos: Wikipedia/Commons + similar photos found on the web
+  const sim = choice.source === 'web' && choice.qid === d?.winner?.qid ? (d?.similar || []) : [];
+  $('#t-pics').innerHTML = (info?.gallery?.length ? `<h3>Wikimedia Commons</h3><div class="gallery">${info.gallery.map((g) => `<a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(g.title)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="" loading="lazy"></a>`).join('')}</div>` : '') +
+    (sim.length ? `<h3>${t('similarWeb')}</h3><div class="gallery">${sim.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : '') || `<p class="muted">${t('noPics')}</p>`;
   // sources
-  const model = choice.source === 'claude' ? 'Claude (Anthropic), ' + t('byClaude') : 'ConvNeXt-tiny (ImageNet-1k), ' + t('byPhone');
+  const how = choice.source === 'web' ? 'Google Cloud Vision (web search) + ThirdEye evidence rules' : choice.source === 'phone' ? 'ConvNeXt-tiny, ' + t('byPhone') : t('checked');
   $('#t-src').innerHTML = `<ul class="src">
-    <li><small>${t('srcModel')}</small>${esc(model)} · ${Math.round(choice.score * 100)}%</li>
+    <li><small>${t('srcModel')}</small>${esc(how)} · ${Math.round(choice.score * 100)}%</li>
     ${P ? `<li><small>${t('srcWiki')}</small><a href="${esc(P.url)}" target="_blank" rel="noopener">Wikipedia: ${esc(P.title)}</a></li>` : ''}
     ${info?.qid ? `<li><small>${t('srcWd')}</small><a href="https://www.wikidata.org/wiki/${info.qid}" target="_blank" rel="noopener">Wikidata ${info.qid}</a></li>` : ''}
-    <li><small>${t('srcDanger')}</small>${danger.ai ? '🤖 Claude' : 'ThirdEye list, ' + esc(DANGER.reviewed || '')}</li>
+    ${inat?.found ? `<li><small>${t('sightings')}</small><a href="${esc(inat.url)}" target="_blank" rel="noopener">iNaturalist: ${esc(inat.name)}</a></li>` : ''}
+    <li><small>${t('srcDanger')}</small>ThirdEye list, ${esc(DANGER.reviewed || '')}</li>
   </ul><p class="muted small" style="margin-top:12px">${t('licence')}</p>`;
 }
 
@@ -494,7 +526,7 @@ async function renderPack() {
 }
 async function openPackAnimal(a) {
   const thumbs = store.get('te_packthumbs', {});
-  current = { id: 'pack-' + a.title, thumb: thumbs[a.title] || '', guesses: [], claude: null, photo: thumbs[a.title] || '' };
+  current = { id: 'pack-' + a.title, thumb: thumbs[a.title] || '', guesses: [], d: null, photo: thumbs[a.title] || '' };
   resetResult(current.photo); $('#userPhoto').classList.add('hidden'); show('res');
   current.choice = { source: 'pack', title: a.title, name: a[lang], score: 1 };
   renderTrust(); $('#sureTxt').textContent = t('dangerAnimals'); $('#sureWho').textContent = t('checked');
@@ -517,18 +549,19 @@ $('#fileIn').addEventListener('change', async (e) => { const file = e.target.fil
 $('#histBtn').addEventListener('click', () => { renderHistory(); show('hist'); });
 $('#packBtn').addEventListener('click', () => { renderPack(); show('pack'); });
 $('#saveBtn').addEventListener('click', () => toast(t('saved') + ' ✓'));
-$('#langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('te_lang', lang); applyLang(); });
-$('#preciseChk').checked = store.get('te_precise', false);
-$('#preciseChk').addEventListener('change', (e) => { store.set('te_precise', e.target.checked); if (e.target.checked && !store.get('te_key', '')) { toast(t('needKey')); $('#setBtn').click(); } });
-$('#setBtn').addEventListener('click', () => { $('#keyIn').value = store.get('te_key', ''); $('#setDlg').showModal(); });
+$('#langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('te_lang', lang); applyLang(); modeLine(); });
+function modeLine() { $('#modeLine').textContent = store.get('te_gkey', '') ? (navigator.onLine ? '🌐 ' + t('modeWeb') : '📴 ' + t('modeOff')) : '🔑 ' + t('modeNoKey'); }
+$('#modeLine').addEventListener('click', () => $('#setBtn').click());
+window.addEventListener('online', modeLine); window.addEventListener('offline', modeLine);
+$('#setBtn').addEventListener('click', () => { $('#keyIn').value = store.get('te_gkey', ''); $('#setDlg').showModal(); });
 $('#setDlg').addEventListener('close', () => {
   const v = $('#setDlg').returnValue;
   if (v === 'clear') { ['te_hist', 'te_packthumbs', 'te_packsaved'].forEach((k) => localStorage.removeItem(k)); caches?.delete?.('te-wiki'); toast(t('cleared')); }
-  store.set('te_key', $('#keyIn').value.trim());
+  store.set('te_gkey', $('#keyIn').value.trim()); modeLine();
 });
 document.addEventListener('click', (e) => { if (e.target.closest('#shutter,#fileIn')) $('#userPhoto').classList.remove('hidden'); }, true);
 
-applyLang();
+applyLang(); modeLine();
 history.replaceState({ id: 'cam' }, '');
 startCamera();
 loadClassifier().catch(() => {});

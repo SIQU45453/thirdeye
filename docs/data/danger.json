@@ -1,4 +1,410 @@
 {
+"rules": [
+{
+"taxa": [
+"Androctonus",
+"Leiurus",
+"Hottentotta",
+"Tityus",
+"Centruroides",
+"Parabuthus"
+],
+"level": "danger",
+"why": {
+"en": "Highly venomous scorpion. In Morocco, Androctonus stings can kill children.",
+"fr": "Scorpion très venimeux. Au Maroc, la piqûre d'Androctonus peut tuer un enfant."
+},
+"aid": "scorpion"
+},
+{
+"taxa": [
+"Buthidae"
+],
+"level": "danger",
+"why": {
+"en": "Buthid scorpion: the family with the most dangerous stings. Treat as an emergency, especially for children.",
+"fr": "Scorpion de la famille des Buthidés, la plus dangereuse. Urgence, surtout pour un enfant."
+},
+"aid": "scorpion"
+},
+{
+"taxa": [
+"Scorpiones"
+],
+"level": "caution",
+"why": {
+"en": "Scorpion. Most stings are painful but not deadly, yet some species can kill. In Morocco, go to a health centre.",
+"fr": "Scorpion. La plupart des piqûres sont douloureuses sans être mortelles, mais certaines espèces tuent. Au Maroc, allez au centre de santé."
+},
+"aid": "scorpion"
+},
+{
+"taxa": [
+"Latrodectus"
+],
+"level": "danger",
+"why": {
+"en": "Widow spider: venomous bite causing severe pain and cramps.",
+"fr": "Veuve noire : morsure venimeuse, douleurs et crampes fortes."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Loxosceles"
+],
+"level": "caution",
+"why": {
+"en": "Recluse spider: bite can cause a slow-healing wound.",
+"fr": "Araignée recluse : la morsure peut causer une plaie qui guérit mal."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Theraphosidae"
+],
+"level": "caution",
+"why": {
+"en": "Tarantula: painful bite and irritating hairs, rarely serious.",
+"fr": "Mygale : morsure douloureuse et poils irritants, rarement grave."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Araneae"
+],
+"level": "low",
+"why": {
+"en": "Spider: most bites are harmless to people.",
+"fr": "Araignée : la plupart des morsures sont sans danger."
+},
+"aid": null
+},
+{
+"taxa": [
+"Ixodida"
+],
+"level": "caution",
+"why": {
+"en": "Tick: can transmit diseases.",
+"fr": "Tique : peut transmettre des maladies."
+},
+"aid": "tick"
+},
+{
+"taxa": [
+"Chilopoda"
+],
+"level": "caution",
+"why": {
+"en": "Centipede: painful venomous bite.",
+"fr": "Scolopendre : morsure venimeuse douloureuse."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Viperidae",
+"Elapidae",
+"Atractaspididae"
+],
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence médicale."
+},
+"aid": "snake"
+},
+{
+"taxa": [
+"Pythonidae",
+"Boidae"
+],
+"level": "caution",
+"why": {
+"en": "Constrictor: not venomous, but big ones can bite and squeeze.",
+"fr": "Constricteur : non venimeux, mais les grands peuvent mordre et serrer."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Serpentes"
+],
+"level": "caution",
+"why": {
+"en": "Snake. Many are harmless, but a photo is not enough to be sure: treat every snake as venomous.",
+"fr": "Serpent. Beaucoup sont inoffensifs, mais une photo ne suffit pas : considérez tout serpent comme venimeux."
+},
+"aid": "snake"
+},
+{
+"taxa": [
+"Heloderma"
+],
+"level": "caution",
+"why": {
+"en": "Venomous lizard: painful bite.",
+"fr": "Lézard venimeux : morsure douloureuse."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Varanus komodoensis",
+"Crocodylia"
+],
+"level": "danger",
+"why": {
+"en": "Large reptile predator: can kill people. Keep far away, especially near water.",
+"fr": "Grand reptile prédateur : peut tuer. Restez loin, surtout près de l'eau."
+},
+"aid": "big"
+},
+{
+"taxa": [
+"Carcharodon carcharias",
+"Galeocerdo cuvier",
+"Carcharhinus leucas"
+],
+"level": "danger",
+"why": {
+"en": "Large shark: attacks are rare but can be fatal.",
+"fr": "Grand requin : attaques rares mais parfois mortelles."
+},
+"aid": "sea"
+},
+{
+"taxa": [
+"Selachimorpha"
+],
+"level": "low",
+"why": {
+"en": "Shark: most species are harmless to people.",
+"fr": "Requin : la plupart des espèces sont sans danger pour l'homme."
+},
+"aid": "sea"
+},
+{
+"taxa": [
+"Myliobatiformes"
+],
+"level": "caution",
+"why": {
+"en": "Stingray: venomous tail spine. Shuffle your feet in shallow water.",
+"fr": "Raie : dard venimeux. Traînez les pieds dans l'eau peu profonde."
+},
+"aid": "spine"
+},
+{
+"taxa": [
+"Torpediniformes"
+],
+"level": "caution",
+"why": {
+"en": "Electric ray: strong electric shock if touched.",
+"fr": "Torpille : fort choc électrique si on la touche."
+},
+"aid": "sea"
+},
+{
+"taxa": [
+"Trachinidae",
+"Pterois",
+"Scorpaenidae",
+"Synanceia"
+],
+"level": "caution",
+"why": {
+"en": "Venomous spines: very painful if stepped on or touched.",
+"fr": "Épines venimeuses : très douloureuses si on marche dessus."
+},
+"aid": "spine"
+},
+{
+"taxa": [
+"Tetraodontidae"
+],
+"level": "caution",
+"why": {
+"en": "Pufferfish: deadly poison if eaten.",
+"fr": "Poisson-globe : poison mortel s'il est mangé."
+},
+"aid": null
+},
+{
+"taxa": [
+"Physalia",
+"Cubozoa"
+],
+"level": "danger",
+"why": {
+"en": "Very dangerous sting (man o' war or box jellyfish), even when washed up on the beach.",
+"fr": "Piqûre très dangereuse (galère portugaise ou cuboméduse), même échouée sur la plage."
+},
+"aid": "sea"
+},
+{
+"taxa": [
+"Scyphozoa",
+"Hydrozoa"
+],
+"level": "caution",
+"why": {
+"en": "Jellyfish: painful stings.",
+"fr": "Méduse : piqûres douloureuses."
+},
+"aid": "sea"
+},
+{
+"taxa": [
+"Echinoidea"
+],
+"level": "caution",
+"why": {
+"en": "Sea urchin: spines break in the skin. Wear water shoes.",
+"fr": "Oursin : les piquants cassent dans la peau. Portez des chaussures d'eau."
+},
+"aid": "spine"
+},
+{
+"taxa": [
+"Apis",
+"Vespidae",
+"Bombus"
+],
+"level": "caution",
+"why": {
+"en": "Stinging insect: dangerous for allergic people or many stings.",
+"fr": "Insecte piqueur : dangereux en cas d'allergie ou de piqûres multiples."
+},
+"aid": "sting"
+},
+{
+"taxa": [
+"Panthera",
+"Puma concolor",
+"Ursidae",
+"Hippopotamus amphibius",
+"Elephantidae",
+"Rhinocerotidae"
+],
+"level": "danger",
+"why": {
+"en": "Large animal that can kill people. Never approach.",
+"fr": "Grand animal pouvant tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+{
+"taxa": [
+"Acinonyx jubatus",
+"Lynx",
+"Hyaenidae",
+"Canis lupus",
+"Lycaon pictus",
+"Bovidae"
+],
+"level": "caution",
+"why": {
+"en": "Wild animal that can attack if threatened. Keep your distance.",
+"fr": "Animal sauvage pouvant attaquer s'il se sent menacé. Gardez vos distances."
+},
+"aid": "big"
+},
+{
+"taxa": [
+"Sus scrofa",
+"Phacochoerus"
+],
+"level": "caution",
+"why": {
+"en": "Wild boar / warthog: dangerous if cornered or with young.",
+"fr": "Sanglier / phacochère : dangereux s'il est acculé ou avec ses petits."
+},
+"aid": "big"
+},
+{
+"taxa": [
+"Macaca sylvanus"
+],
+"level": "caution",
+"why": {
+"en": "Barbary macaque (Middle Atlas): can bite or snatch food. Endangered: do not feed.",
+"fr": "Magot (Moyen Atlas) : peut mordre ou arracher la nourriture. Espèce en danger : ne pas nourrir."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Hominidae",
+"Papio",
+"Macaca"
+],
+"level": "caution",
+"why": {
+"en": "Strong primate: can bite. Do not feed or approach.",
+"fr": "Primate puissant : peut mordre. Ne pas nourrir ni approcher."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Canis",
+"Felis",
+"Chiroptera",
+"Vulpes"
+],
+"level": "caution",
+"why": {
+"en": "Can carry rabies. Avoid strays; any bite or scratch needs a doctor the same day.",
+"fr": "Peut transmettre la rage. Évitez les animaux errants ; toute morsure ou griffure : médecin le jour même."
+},
+"aid": "bite"
+},
+{
+"taxa": [
+"Amanita",
+"Galerina",
+"Lepiota",
+"Cortinarius"
+],
+"level": "danger",
+"why": {
+"en": "Mushroom genus with deadly species. Never eat wild mushrooms without an expert.",
+"fr": "Genre de champignons avec des espèces mortelles. Ne mangez jamais de champignon sauvage sans expert."
+},
+"aid": null
+},
+{
+"taxa": [
+"Fungi"
+],
+"level": "unknown",
+"why": {
+"en": "Wild mushroom: many are poisonous. Never eat one identified from a photo.",
+"fr": "Champignon sauvage : beaucoup sont toxiques. N'en mangez jamais un identifié par photo."
+},
+"aid": null
+},
+{
+"taxa": [
+"Nerium oleander",
+"Ricinus communis",
+"Datura",
+"Atropa belladonna",
+"Euphorbia"
+],
+"level": "caution",
+"why": {
+"en": "Poisonous plant: do not eat; some sap irritates skin and eyes.",
+"fr": "Plante toxique : ne pas manger ; certaines sèves irritent la peau et les yeux."
+},
+"aid": null
+}
+],
 "reviewed": "2026-11-27",
 "firstAid": {
 "snake": {

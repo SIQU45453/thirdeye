@@ -30,11 +30,7 @@
   <p class="hint" data-i18n="hint">Point at an animal or object, then tap the button</p>
   <div class="bottom">
     <div id="aiStatus" class="ai-status">…</div>
-    <label class="precise-toggle">
-      <input type="checkbox" id="preciseChk">
-      <span class="sw"></span>
-      <span data-i18n="precise">Precise mode</span>
-    </label>
+    <button id="modeLine" class="precise-toggle"></button>
     <div class="controls">
       <label class="round-btn" title="Photo from gallery">
         🖼️<input id="fileIn" type="file" accept="image/*" hidden>
@@ -83,16 +79,20 @@
       <nav class="tabs" id="tabs">
         <button data-tab="t-key" class="on" data-i18n="tKey">Essentials</button>
         <button data-tab="t-safe" data-i18n="tSafe">Safety</button>
-        <button data-tab="t-story" data-i18n="tStory">Story</button>
+        <button data-tab="t-why" data-i18n="tWhy">Why?</button>
+        <button data-tab="t-tree" data-i18n="tTree">Family</button>
         <button data-tab="t-where" data-i18n="tWhere">Where</button>
+        <button data-tab="t-story" data-i18n="tStory">Story</button>
         <button data-tab="t-pics" data-i18n="tPics">Photos</button>
         <button data-tab="t-src" data-i18n="tSrc">Sources</button>
       </nav>
       <div class="cards" id="cards">
         <article class="card" id="t-key"><div class="skel"></div></article>
         <article class="card" id="t-safe"><div class="skel"></div></article>
-        <article class="card" id="t-story"><div class="skel"></div></article>
+        <article class="card" id="t-why"><div class="skel"></div></article>
+        <article class="card" id="t-tree"><div class="skel"></div></article>
         <article class="card" id="t-where"><div class="skel"></div></article>
+        <article class="card" id="t-story"><div class="skel"></div></article>
         <article class="card" id="t-pics"><div class="skel"></div></article>
         <article class="card" id="t-src"><div class="skel"></div></article>
       </div>
@@ -134,8 +134,8 @@
 <dialog id="setDlg">
   <form method="dialog" class="dlg">
     <h2 data-i18n="settings">Settings</h2>
-    <label class="field"><span data-i18n="keyLabel">Claude API key (for Precise mode)</span>
-      <input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-...">
+    <label class="field"><span data-i18n="keyLabel">Google Cloud Vision API key</span>
+      <input id="keyIn" type="password" autocomplete="off" placeholder="AIza...">
     </label>
     <p class="muted small" data-i18n="keyHelp">Stored only on this phone. Each precise photo is sent to Anthropic and costs about 1 to 2 US cents on your account. Get a key at console.anthropic.com.</p>
     <p class="muted small" data-i18n="aboutAi">Free mode: an AI (ConvNeXt, 1000 classes) runs inside your phone. Photos never leave the phone.</p>
