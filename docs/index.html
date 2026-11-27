@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>ThirdEye</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CAMERA -->
+<section id="cam" class="screen active">
+  <video id="video" playsinline muted autoplay></video>
+  <div id="camFallback" class="cam-fallback hidden">
+    <div class="eye-logo big"></div>
+    <p data-i18n="noCam">Camera not available. Pick a photo instead.</p>
+  </div>
+  <header class="topbar">
+    <div class="brand"><span class="eye-logo"></span> ThirdEye</div>
+    <div class="top-actions">
+      <button id="langBtn" class="pill">EN</button>
+      <button id="packBtn" class="icon-btn" aria-label="Travel pack" title="Travel pack">🧳</button>
+      <button id="setBtn" class="icon-btn" aria-label="Settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+  <div class="reticle"><i></i><i></i><i></i><i></i></div>
+  <p class="hint" data-i18n="hint">Point at an animal or object, then tap the button</p>
+  <div class="bottom">
+    <div id="aiStatus" class="ai-status">…</div>
+    <label class="precise-toggle">
+      <input type="checkbox" id="preciseChk">
+      <span class="sw"></span>
+      <span data-i18n="precise">Precise mode</span>
+    </label>
+    <div class="controls">
+      <label class="round-btn" title="Photo from gallery">
+        🖼️<input id="fileIn" type="file" accept="image/*" hidden>
+      </label>
+      <button id="shutter" class="shutter" aria-label="Identify"><span></span></button>
+      <button id="histBtn" class="round-btn" aria-label="History" title="History">🕘</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="res" class="screen">
+  <header class="topbar solid">
+    <button class="icon-btn back" data-back aria-label="Back">←</button>
+    <div class="brand small"><span class="eye-logo"></span> ThirdEye</div>
+    <button id="saveBtn" class="icon-btn" aria-label="Saved" title="Saved on this phone">💾</button>
+  </header>
+  <div class="res-layout">
+    <div class="hero-col">
+      <div id="hero" class="hero">
+        <div class="hero-card" id="heroCard">
+          <div class="hero-bg" id="heroBg"></div>
+          <img class="hero-img" id="heroImg" alt="">
+          <div class="hero-shine"></div>
+          <div class="hero-text">
+            <div id="dangerBadge" class="badge"></div>
+            <h1 id="resName">…</h1>
+            <p id="resSci" class="sci"></p>
+          </div>
+          <img id="userPhoto" class="user-photo" alt="Your photo">
+        </div>
+      </div>
+      <div class="trust-row">
+        <div class="ring" id="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="ring-bg"/><circle cx="18" cy="18" r="15.9" class="ring-fg" id="ringFg"/></svg><b id="ringTxt">–</b></div>
+        <div class="trust-text">
+          <b id="sureTxt">…</b>
+          <span id="sureWho"></span>
+        </div>
+      </div>
+      <div id="pick" class="pick hidden">
+        <p data-i18n="pickTitle">Not sure. Which one looks like yours?</p>
+        <div id="pickGrid" class="pick-grid"></div>
+      </div>
+    </div>
+    <div class="info-col">
+      <nav class="tabs" id="tabs">
+        <button data-tab="t-key" class="on" data-i18n="tKey">Essentials</button>
+        <button data-tab="t-safe" data-i18n="tSafe">Safety</button>
+        <button data-tab="t-story" data-i18n="tStory">Story</button>
+        <button data-tab="t-where" data-i18n="tWhere">Where</button>
+        <button data-tab="t-pics" data-i18n="tPics">Photos</button>
+        <button data-tab="t-src" data-i18n="tSrc">Sources</button>
+      </nav>
+      <div class="cards" id="cards">
+        <article class="card" id="t-key"><div class="skel"></div></article>
+        <article class="card" id="t-safe"><div class="skel"></div></article>
+        <article class="card" id="t-story"><div class="skel"></div></article>
+        <article class="card" id="t-where"><div class="skel"></div></article>
+        <article class="card" id="t-pics"><div class="skel"></div></article>
+        <article class="card" id="t-src"><div class="skel"></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="hist" class="screen">
+  <header class="topbar solid">
+    <button class="icon-btn back" data-back aria-label="Back">←</button>
+    <div class="brand small" data-i18n="histTitle">Saved on this phone</div>
+    <span></span>
+  </header>
+  <div class="list" id="histList"></div>
+</section>
+
+<!-- TRAVEL PACK -->
+<section id="pack" class="screen">
+  <header class="topbar solid">
+    <button class="icon-btn back" data-back aria-label="Back">←</button>
+    <div class="brand small" data-i18n="packTitle">Morocco travel pack</div>
+    <span></span>
+  </header>
+  <div class="pack-body">
+    <div class="pack-save">
+      <p data-i18n="packIntro">Works without internet once saved. Tap a number to call.</p>
+      <button id="packSave" class="btn" data-i18n="packSave">Save pack for offline</button>
+      <span id="packState" class="muted"></span>
+    </div>
+    <h2 data-i18n="emergency">Emergency numbers</h2>
+    <div id="emList" class="em-list"></div>
+    <h2 data-i18n="dangerAnimals">Animals to know</h2>
+    <div id="packList" class="list"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<dialog id="setDlg">
+  <form method="dialog" class="dlg">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="field"><span data-i18n="keyLabel">Claude API key (for Precise mode)</span>
+      <input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-...">
+    </label>
+    <p class="muted small" data-i18n="keyHelp">Stored only on this phone. Each precise photo is sent to Anthropic and costs about 1 to 2 US cents on your account. Get a key at console.anthropic.com.</p>
+    <p class="muted small" data-i18n="aboutAi">Free mode: an AI (ConvNeXt, 1000 classes) runs inside your phone. Photos never leave the phone.</p>
+    <div class="dlg-row">
+      <button value="clear" id="clearBtn" class="btn ghost" data-i18n="clear">Clear saved data</button>
+      <button value="ok" class="btn" data-i18n="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<canvas id="grab" hidden></canvas>
+<script type="module" src="app.js"></script>
+</body>
+</html>

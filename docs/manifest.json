@@ -1,0 +1,1 @@
+{"name":"ThirdEye","short_name":"ThirdEye","description":"Point your camera at an animal or object: name, danger, facts and history.","start_url":"./","display":"standalone","background_color":"#05070d","theme_color":"#05070d","icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

@@ -1,0 +1,1703 @@
+{
+"reviewed": "2026-11-27",
+"firstAid": {
+"snake": {
+"en": "Keep still and calm, remove rings/watch, keep the bitten limb still at heart level. Do NOT cut, suck, use a tourniquet or ice. Go to hospital now (call 15 or 112).",
+"fr": "Restez calme et immobile, retirez bagues/montre, gardez le membre immobile au niveau du cœur. Ne PAS inciser, aspirer, garrotter ni mettre de glace. Allez à l'hôpital tout de suite (15 ou 112)."
+},
+"scorpion": {
+"en": "Go to the nearest health centre immediately, especially for children. Keep the person calm and still. Do NOT cut, suck or use a tourniquet. Morocco poison centre: 0801 000 180.",
+"fr": "Allez immédiatement au centre de santé le plus proche, surtout pour un enfant. Gardez la personne calme. Ne PAS inciser, aspirer ni garrotter. Centre antipoison du Maroc : 0801 000 180."
+},
+"bite": {
+"en": "Wash the wound with soap and water for 15 minutes, then see a doctor the same day (rabies and infection risk).",
+"fr": "Lavez la plaie à l'eau et au savon pendant 15 minutes, puis voyez un médecin le jour même (risque de rage et d'infection)."
+},
+"big": {
+"en": "Do not approach, feed or run. Back away slowly, keep a large distance, follow local guides.",
+"fr": "Ne pas approcher, nourrir ni courir. Reculez lentement, gardez une grande distance, suivez les guides locaux."
+},
+"sea": {
+"en": "Leave the water calmly. For stings: rinse with sea water (not fresh water), remove tentacles with tweezers, see a lifeguard or doctor.",
+"fr": "Sortez de l'eau calmement. En cas de piqûre : rincez à l'eau de mer (pas d'eau douce), retirez les filaments avec une pince, voyez un sauveteur ou un médecin."
+},
+"spine": {
+"en": "Put the wound in hot water (as hot as bearable, about 45 C) for 30 to 90 minutes and see a doctor.",
+"fr": "Plongez la plaie dans de l'eau chaude (supportable, environ 45 C) 30 a 90 minutes et consultez un médecin."
+},
+"sting": {
+"en": "Remove the sting by scraping, cool the area. If face swelling or breathing trouble: call 15 or 112 immediately (allergy).",
+"fr": "Retirez le dard en grattant, refroidissez la zone. Si gonflement du visage ou difficulté à respirer : appelez le 15 ou 112 (allergie)."
+},
+"tick": {
+"en": "Remove with fine tweezers close to the skin, pull straight out, disinfect. See a doctor if fever or a red ring appears.",
+"fr": "Retirez avec une pince fine au ras de la peau, tirez droit, désinfectez. Consultez si fièvre ou rougeur en anneau."
+}
+},
+"classes": {
+"2": {
+"level": "danger",
+"why": {
+"en": "Large shark. Attacks on people are rare but can be fatal.",
+"fr": "Grand requin. Les attaques sont rares mais peuvent etre mortelles."
+},
+"aid": "sea"
+},
+"3": {
+"level": "danger",
+"why": {
+"en": "Large shark. Attacks on people are rare but can be fatal.",
+"fr": "Grand requin. Les attaques sont rares mais peuvent etre mortelles."
+},
+"aid": "sea"
+},
+"4": {
+"level": "caution",
+"why": {
+"en": "Hammerhead shark. Rarely bites people, but keep away.",
+"fr": "Requin-marteau. Mord rarement l'homme, gardez vos distances."
+},
+"aid": "sea"
+},
+"5": {
+"level": "caution",
+"why": {
+"en": "Electric ray: can give a strong electric shock if touched.",
+"fr": "Torpille : peut donner un fort choc electrique si on la touche."
+},
+"aid": "sea"
+},
+"6": {
+"level": "caution",
+"why": {
+"en": "Stingray: venomous tail spine, painful wound if stepped on. Shuffle your feet in shallow water.",
+"fr": "Raie pastenague : dard venimeux, blessure douloureuse si on marche dessus. Trainez les pieds dans l'eau peu profonde."
+},
+"aid": "spine"
+},
+"25": {
+"level": "caution",
+"why": {
+"en": "Fire salamander: toxic skin sécrétion. Do not touch eyes or mouth after handling.",
+"fr": "Salamandre : secretion de peau toxique. Ne pas toucher yeux ou bouche apres contact."
+},
+"aid": null
+},
+"45": {
+"level": "caution",
+"why": {
+"en": "Gila monster: venomous bite, very painful. Do not handle.",
+"fr": "Monstre de Gila : morsure venimeuse tres douloureuse. Ne pas manipuler."
+},
+"aid": "bite"
+},
+"48": {
+"level": "danger",
+"why": {
+"en": "Komodo dragon: powerful bite, can kill people. Only visit with rangers.",
+"fr": "Dragon de Komodo : morsure puissante, peut tuer. Visite seulement avec des gardes."
+},
+"aid": "big"
+},
+"49": {
+"level": "danger",
+"why": {
+"en": "Crocodilian: powerful, fast ambush predator near water.",
+"fr": "Crocodilien : predateur puissant et rapide pres de l'eau."
+},
+"aid": "big"
+},
+"50": {
+"level": "danger",
+"why": {
+"en": "Crocodilian: powerful, fast ambush predator near water.",
+"fr": "Crocodilien : predateur puissant et rapide pres de l'eau."
+},
+"aid": "big"
+},
+"52": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"53": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"54": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"55": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"56": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"57": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"58": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"59": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"60": {
+"level": "caution",
+"why": {
+"en": "Usually non-venomous, but snakes are hard to identify from a photo. Treat every snake as possibly venomous.",
+"fr": "Generalement non venimeux, mais un serpent est difficile a identifier en photo. Considerez tout serpent comme peut-etre venimeux."
+},
+"aid": "snake"
+},
+"61": {
+"level": "caution",
+"why": {
+"en": "Large constrictor: not venomous but can bite and squeeze. Big pythons can be dangerous.",
+"fr": "Grand constricteur : non venimeux mais peut mordre et serrer. Les grands pythons peuvent etre dangereux."
+},
+"aid": "bite"
+},
+"62": {
+"level": "caution",
+"why": {
+"en": "Large constrictor: not venomous but can bite and squeeze. Big pythons can be dangerous.",
+"fr": "Grand constricteur : non venimeux mais peut mordre et serrer. Les grands pythons peuvent etre dangereux."
+},
+"aid": "bite"
+},
+"63": {
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"64": {
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"65": {
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"67": {
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"68": {
+"level": "danger",
+"why": {
+"en": "Venomous snake. A bite is a medical emergency.",
+"fr": "Serpent venimeux. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"66": {
+"level": "danger",
+"why": {
+"en": "Horned viper (Cerastes): venomous, lives in Moroccan and Saharan déserts, hides in sand. A bite is a medical emergency.",
+"fr": "Vipere a cornes (Cerastes) : venimeuse, vit dans les deserts du Maroc et du Sahara, se cache dans le sable. Une morsure est une urgence medicale."
+},
+"aid": "snake"
+},
+"71": {
+"level": "danger",
+"why": {
+"en": "Scorpion. Morocco has some of the world's most dangerous species (e.g. Androctonus). Stings can kill children.",
+"fr": "Scorpion. Le Maroc a certaines des especes les plus dangereuses au monde (ex. Androctonus). Une piqure peut tuer un enfant."
+},
+"aid": "scorpion"
+},
+"75": {
+"level": "danger",
+"why": {
+"en": "Black widow (Latrodectus): venomous bite causing severe pain and cramps. Rarely fatal for adults.",
+"fr": "Veuve noire (Latrodectus) : morsure venimeuse, douleurs et crampes fortes. Rarement mortelle chez l'adulte."
+},
+"aid": "bite"
+},
+"72": {
+"level": "low",
+"why": {
+"en": "Spider bite is possible but usually harmless to people.",
+"fr": "Morsure possible mais generalement sans danger pour l'homme."
+},
+"aid": null
+},
+"73": {
+"level": "low",
+"why": {
+"en": "Spider bite is possible but usually harmless to people.",
+"fr": "Morsure possible mais generalement sans danger pour l'homme."
+},
+"aid": null
+},
+"74": {
+"level": "low",
+"why": {
+"en": "Spider bite is possible but usually harmless to people.",
+"fr": "Morsure possible mais generalement sans danger pour l'homme."
+},
+"aid": null
+},
+"77": {
+"level": "low",
+"why": {
+"en": "Spider bite is possible but usually harmless to people.",
+"fr": "Morsure possible mais generalement sans danger pour l'homme."
+},
+"aid": null
+},
+"76": {
+"level": "caution",
+"why": {
+"en": "Tarantula: painful bite and irritating hairs, rarely serious.",
+"fr": "Mygale : morsure douloureuse et poils irritants, rarement grave."
+},
+"aid": "bite"
+},
+"78": {
+"level": "caution",
+"why": {
+"en": "Tick: can transmit diseases.",
+"fr": "Tique : peut transmettre des maladies."
+},
+"aid": "tick"
+},
+"79": {
+"level": "caution",
+"why": {
+"en": "Centipede: painful venomous bite, rarely dangerous for adults.",
+"fr": "Scolopendre : morsure venimeuse douloureuse, rarement grave chez l'adulte."
+},
+"aid": "bite"
+},
+"107": {
+"level": "caution",
+"why": {
+"en": "Jellyfish: stings can be painful, some species are dangerous.",
+"fr": "Meduse : piqures douloureuses, certaines especes sont dangereuses."
+},
+"aid": "sea"
+},
+"108": {
+"level": "low",
+"why": {
+"en": "Sea anemone: mild sting for some species.",
+"fr": "Anemone de mer : legere piqure pour certaines especes."
+},
+"aid": "sea"
+},
+"101": {
+"level": "danger",
+"why": {
+"en": "Éléphant: huge and can charge. Keep a large distance.",
+"fr": "Elephant : enorme, peut charger. Gardez une grande distance."
+},
+"aid": "big"
+},
+"385": {
+"level": "danger",
+"why": {
+"en": "Éléphant: huge and can charge. Keep a large distance.",
+"fr": "Elephant : enorme, peut charger. Gardez une grande distance."
+},
+"aid": "big"
+},
+"386": {
+"level": "danger",
+"why": {
+"en": "Éléphant: huge and can charge. Keep a large distance.",
+"fr": "Elephant : enorme, peut charger. Gardez une grande distance."
+},
+"aid": "big"
+},
+"148": {
+"level": "caution",
+"why": {
+"en": "Orca: wild attacks on people are almost unknown, but it is a top predator.",
+"fr": "Orque : attaques sauvages sur l'homme quasi inconnues, mais c'est un superpredateur."
+},
+"aid": null
+},
+"151": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"152": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"153": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"154": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"155": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"156": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"157": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"158": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"159": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"160": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"161": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"162": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"163": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"164": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"165": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"166": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"167": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"168": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"169": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"170": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"171": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"172": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"173": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"174": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"175": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"176": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"177": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"178": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"179": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"180": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"181": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"182": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"183": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"184": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"185": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"186": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"187": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"188": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"189": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"190": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"191": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"192": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"193": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"194": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"195": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"196": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"197": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"198": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"199": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"200": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"201": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"202": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"203": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"204": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"205": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"206": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"207": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"208": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"209": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"210": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"211": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"212": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"213": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"214": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"215": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"216": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"217": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"218": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"219": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"220": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"221": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"222": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"223": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"224": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"225": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"226": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"227": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"228": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"229": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"230": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"231": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"232": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"233": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"234": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"235": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"236": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"237": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"238": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"239": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"240": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"241": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"242": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"243": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"244": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"245": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"246": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"247": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"248": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"249": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"250": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"251": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"252": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"253": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"254": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"255": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"256": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"257": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"258": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"259": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"260": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"261": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"262": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"263": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"264": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"265": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"266": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"267": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"268": {
+"level": "caution",
+"why": {
+"en": "Dog. Pets are usually friendly, but avoid stray dogs: rabies exists in Morocco and many countries.",
+"fr": "Chien. Souvent amical, mais evitez les chiens errants : la rage existe au Maroc et dans de nombreux pays."
+},
+"aid": "bite"
+},
+"269": {
+"level": "caution",
+"why": {
+"en": "Wild canid: avoid, can bite and carry rabies.",
+"fr": "Canide sauvage : evitez, peut mordre et transmettre la rage."
+},
+"aid": "bite"
+},
+"270": {
+"level": "caution",
+"why": {
+"en": "Wild canid: avoid, can bite and carry rabies.",
+"fr": "Canide sauvage : evitez, peut mordre et transmettre la rage."
+},
+"aid": "bite"
+},
+"271": {
+"level": "caution",
+"why": {
+"en": "Wild canid: avoid, can bite and carry rabies.",
+"fr": "Canide sauvage : evitez, peut mordre et transmettre la rage."
+},
+"aid": "bite"
+},
+"274": {
+"level": "caution",
+"why": {
+"en": "Wild canid: avoid, can bite and carry rabies.",
+"fr": "Canide sauvage : evitez, peut mordre et transmettre la rage."
+},
+"aid": "bite"
+},
+"275": {
+"level": "caution",
+"why": {
+"en": "Wild canid: avoid, can bite and carry rabies.",
+"fr": "Canide sauvage : evitez, peut mordre et transmettre la rage."
+},
+"aid": "bite"
+},
+"272": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"273": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"277": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"278": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"279": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"280": {
+"level": "low",
+"why": {
+"en": "Shy wild animal, rarely aggressive. Do not touch (rabies).",
+"fr": "Animal sauvage timide, rarement agressif. Ne pas toucher (rage)."
+},
+"aid": "bite"
+},
+"276": {
+"level": "caution",
+"why": {
+"en": "Hyena: strong bite, avoid at night in the wild.",
+"fr": "Hyene : morsure puissante, evitez la nuit en milieu sauvage."
+},
+"aid": "big"
+},
+"281": {
+"level": "low",
+"why": {
+"en": "Cat: harmless, but bites and scratches can get infected. Stray cats can carry rabies.",
+"fr": "Chat : inoffensif, mais morsures et griffures peuvent s'infecter. Les chats errants peuvent avoir la rage."
+},
+"aid": "bite"
+},
+"282": {
+"level": "low",
+"why": {
+"en": "Cat: harmless, but bites and scratches can get infected. Stray cats can carry rabies.",
+"fr": "Chat : inoffensif, mais morsures et griffures peuvent s'infecter. Les chats errants peuvent avoir la rage."
+},
+"aid": "bite"
+},
+"283": {
+"level": "low",
+"why": {
+"en": "Cat: harmless, but bites and scratches can get infected. Stray cats can carry rabies.",
+"fr": "Chat : inoffensif, mais morsures et griffures peuvent s'infecter. Les chats errants peuvent avoir la rage."
+},
+"aid": "bite"
+},
+"284": {
+"level": "low",
+"why": {
+"en": "Cat: harmless, but bites and scratches can get infected. Stray cats can carry rabies.",
+"fr": "Chat : inoffensif, mais morsures et griffures peuvent s'infecter. Les chats errants peuvent avoir la rage."
+},
+"aid": "bite"
+},
+"285": {
+"level": "low",
+"why": {
+"en": "Cat: harmless, but bites and scratches can get infected. Stray cats can carry rabies.",
+"fr": "Chat : inoffensif, mais morsures et griffures peuvent s'infecter. Les chats errants peuvent avoir la rage."
+},
+"aid": "bite"
+},
+"286": {
+"level": "danger",
+"why": {
+"en": "Big cat: can kill people. Never approach.",
+"fr": "Grand felin : peut tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+"288": {
+"level": "danger",
+"why": {
+"en": "Big cat: can kill people. Never approach.",
+"fr": "Grand felin : peut tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+"290": {
+"level": "danger",
+"why": {
+"en": "Big cat: can kill people. Never approach.",
+"fr": "Grand felin : peut tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+"291": {
+"level": "danger",
+"why": {
+"en": "Big cat: can kill people. Never approach.",
+"fr": "Grand felin : peut tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+"292": {
+"level": "danger",
+"why": {
+"en": "Big cat: can kill people. Never approach.",
+"fr": "Grand felin : peut tuer. Ne jamais approcher."
+},
+"aid": "big"
+},
+"287": {
+"level": "caution",
+"why": {
+"en": "Wild cat: rarely attacks people, but never approach.",
+"fr": "Felin sauvage : attaque rarement l'homme, ne jamais approcher."
+},
+"aid": "big"
+},
+"289": {
+"level": "caution",
+"why": {
+"en": "Wild cat: rarely attacks people, but never approach.",
+"fr": "Felin sauvage : attaque rarement l'homme, ne jamais approcher."
+},
+"aid": "big"
+},
+"293": {
+"level": "caution",
+"why": {
+"en": "Wild cat: rarely attacks people, but never approach.",
+"fr": "Felin sauvage : attaque rarement l'homme, ne jamais approcher."
+},
+"aid": "big"
+},
+"294": {
+"level": "danger",
+"why": {
+"en": "Bear: can be very dangerous, especially with cubs or food.",
+"fr": "Ours : peut etre tres dangereux, surtout avec des petits ou de la nourriture."
+},
+"aid": "big"
+},
+"296": {
+"level": "danger",
+"why": {
+"en": "Bear: can be very dangerous, especially with cubs or food.",
+"fr": "Ours : peut etre tres dangereux, surtout avec des petits ou de la nourriture."
+},
+"aid": "big"
+},
+"297": {
+"level": "danger",
+"why": {
+"en": "Bear: can be very dangerous, especially with cubs or food.",
+"fr": "Ours : peut etre tres dangereux, surtout avec des petits ou de la nourriture."
+},
+"aid": "big"
+},
+"295": {
+"level": "caution",
+"why": {
+"en": "Black bear: usually shy, but dangerous if fed or surprised.",
+"fr": "Ours noir : souvent timide, mais dangereux s'il est nourri ou surpris."
+},
+"aid": "big"
+},
+"309": {
+"level": "caution",
+"why": {
+"en": "Bee: painful sting; dangerous for allergic people or many stings.",
+"fr": "Abeille : piqure douloureuse ; dangereuse si allergie ou piqures multiples."
+},
+"aid": "sting"
+},
+"310": {
+"level": "low",
+"why": {
+"en": "Ant: some species bite or sting, usually mild.",
+"fr": "Fourmi : certaines mordent ou piquent, en general sans gravite."
+},
+"aid": null
+},
+"328": {
+"level": "caution",
+"why": {
+"en": "Sea urchin: spines break in the skin if stepped on. Wear water shoes.",
+"fr": "Oursin : les piquants cassent dans la peau. Portez des chaussures d'eau."
+},
+"aid": "spine"
+},
+"334": {
+"level": "low",
+"why": {
+"en": "Porcupine: quills hurt if you touch it, not aggressive.",
+"fr": "Porc-epic : les piquants blessent si on le touche, pas agressif."
+},
+"aid": null
+},
+"341": {
+"level": "caution",
+"why": {
+"en": "Pig/warthog: can charge with tusks when cornered.",
+"fr": "Porc/phacochere : peut charger avec ses defenses s'il est accule."
+},
+"aid": "big"
+},
+"343": {
+"level": "caution",
+"why": {
+"en": "Pig/warthog: can charge with tusks when cornered.",
+"fr": "Porc/phacochere : peut charger avec ses defenses s'il est accule."
+},
+"aid": "big"
+},
+"342": {
+"level": "caution",
+"why": {
+"en": "Wild boar: found in Moroccan forests. Dangerous if cornered or with young.",
+"fr": "Sanglier : present dans les forets du Maroc. Dangereux s'il est accule ou avec ses petits."
+},
+"aid": "big"
+},
+"344": {
+"level": "danger",
+"why": {
+"en": "Hippo: one of Africa's most dangerous animals, very aggressive near water.",
+"fr": "Hippopotame : l'un des animaux les plus dangereux d'Afrique, tres agressif pres de l'eau."
+},
+"aid": "big"
+},
+"345": {
+"level": "caution",
+"why": {
+"en": "Large bovine: can charge if threatened.",
+"fr": "Grand bovin : peut charger s'il se sent menace."
+},
+"aid": "big"
+},
+"346": {
+"level": "caution",
+"why": {
+"en": "Large bovine: can charge if threatened.",
+"fr": "Grand bovin : peut charger s'il se sent menace."
+},
+"aid": "big"
+},
+"347": {
+"level": "caution",
+"why": {
+"en": "Large bovine: can charge if threatened.",
+"fr": "Grand bovin : peut charger s'il se sent menace."
+},
+"aid": "big"
+},
+"366": {
+"level": "caution",
+"why": {
+"en": "Great ape/baboon: very strong, can bite. Do not feed or approach.",
+"fr": "Grand singe/babouin : tres fort, peut mordre. Ne pas nourrir ni approcher."
+},
+"aid": "bite"
+},
+"367": {
+"level": "caution",
+"why": {
+"en": "Great ape/baboon: very strong, can bite. Do not feed or approach.",
+"fr": "Grand singe/babouin : tres fort, peut mordre. Ne pas nourrir ni approcher."
+},
+"aid": "bite"
+},
+"372": {
+"level": "caution",
+"why": {
+"en": "Great ape/baboon: very strong, can bite. Do not feed or approach.",
+"fr": "Grand singe/babouin : tres fort, peut mordre. Ne pas nourrir ni approcher."
+},
+"aid": "bite"
+},
+"373": {
+"level": "caution",
+"why": {
+"en": "Macaque: in Morocco the Barbary macaque (Ifrane, Azrou) can bite or grab food. Do not feed it. Endangered species.",
+"fr": "Macaque : au Maroc, le magot (Ifrane, Azrou) peut mordre ou arracher la nourriture. Ne pas le nourrir. Espece en danger."
+},
+"aid": "bite"
+},
+"361": {
+"level": "low",
+"why": {
+"en": "Skunk: sprays a smelly liquid, can carry rabies.",
+"fr": "Mouffette : projette un liquide malodorant, peut avoir la rage."
+},
+"aid": null
+},
+"390": {
+"level": "low",
+"why": {
+"en": "Eel: moray eels can bite if disturbed.",
+"fr": "Anguille : les murenes peuvent mordre si on les derange."
+},
+"aid": "bite"
+},
+"396": {
+"level": "caution",
+"why": {
+"en": "Lionfish: venomous spines, very painful sting.",
+"fr": "Poisson-lion : epines venimeuses, piqure tres douloureuse."
+},
+"aid": "spine"
+},
+"397": {
+"level": "caution",
+"why": {
+"en": "Pufferfish: deadly poison (tetrodotoxin) if eaten. Do not eat unless prepared by licensed chefs.",
+"fr": "Poisson-globe : poison mortel (tetrodotoxine) s'il est mange. Ne pas consommer."
+},
+"aid": null
+}
+}
+}

@@ -1,0 +1,37 @@
+{
+  "country": "Morocco",
+  "reviewed": "2026-11-27",
+  "emergency": [
+    {"n": "15", "en": "Ambulance / fire (SAMU, Protection civile)", "fr": "Ambulance / pompiers (SAMU, Protection civile)"},
+    {"n": "19", "en": "Police (cities)", "fr": "Police (en ville)"},
+    {"n": "177", "en": "Gendarmerie (outside cities)", "fr": "Gendarmerie (hors des villes)"},
+    {"n": "112", "en": "Emergency from any mobile phone", "fr": "Urgences depuis un mobile"},
+    {"n": "0801 000 180", "en": "Poison centre (CAPM): stings, bites, poisoning", "fr": "Centre antipoison (CAPM) : piqûres, morsures, intoxications"}
+  ],
+  "animals": [
+    {"title": "Androctonus mauritanicus", "en": "Moroccan fat-tailed scorpion", "fr": "Scorpion noir marocain", "level": "danger",
+     "why": {"en": "One of the most dangerous scorpions in the world. Hides under stones, in shoes and walls, active at night. Stings can kill children.", "fr": "L'un des scorpions les plus dangereux au monde. Se cache sous les pierres, dans les chaussures et les murs, actif la nuit. Peut tuer un enfant."}, "aid": "scorpion"},
+    {"title": "Buthus occitanus", "en": "Common yellow scorpion", "fr": "Scorpion jaune", "level": "danger",
+     "why": {"en": "Very common in Morocco. Painful sting, dangerous for children and elderly people.", "fr": "Très courant au Maroc. Piqûre douloureuse, dangereuse pour les enfants et les personnes âgées."}, "aid": "scorpion"},
+    {"title": "Cerastes cerastes", "en": "Horned viper", "fr": "Vipère à cornes", "level": "danger",
+     "why": {"en": "Desert viper with two small horns. Buries itself in sand. Walk with closed shoes and a light at night.", "fr": "Vipère du désert avec deux petites cornes. S'enfouit dans le sable. Marchez avec des chaussures fermées et une lampe la nuit."}, "aid": "snake"},
+    {"title": "Naja haje", "en": "Egyptian cobra (Moroccan cobra)", "fr": "Cobra égyptien (cobra du Maroc)", "level": "danger",
+     "why": {"en": "Large venomous cobra of the south and the snake-charmer squares. Never touch charmers' snakes.", "fr": "Grand cobra venimeux du sud, aussi celui des charmeurs de serpents. Ne touchez jamais leurs serpents."}, "aid": "snake"},
+    {"title": "Daboia mauritanica", "en": "Moorish viper", "fr": "Vipère de Mauritanie", "level": "danger",
+     "why": {"en": "Large, thick viper of dry rocky areas. Its venom is very dangerous.", "fr": "Grosse vipère des zones sèches et rocheuses. Son venin est très dangereux."}, "aid": "snake"},
+    {"title": "Bitis arietans", "en": "Puff adder", "fr": "Vipère heurtante", "level": "danger",
+     "why": {"en": "Found in the far south. Slow and well camouflaged, so people step on it.", "fr": "Présente dans l'extrême sud. Lente et bien camouflée, on marche dessus sans la voir."}, "aid": "snake"},
+    {"title": "Latrodectus tredecimguttatus", "en": "Mediterranean black widow", "fr": "Veuve noire méditerranéenne", "level": "caution",
+     "why": {"en": "Black spider with red spots, in fields and dry grass. Bite causes strong pain and cramps.", "fr": "Araignée noire à taches rouges, dans les champs et herbes sèches. Morsure : fortes douleurs et crampes."}, "aid": "bite"},
+    {"title": "Physalia physalis", "en": "Portuguese man o' war", "fr": "Galère portugaise", "level": "caution",
+     "why": {"en": "Blue floating 'jellyfish' sometimes on Atlantic beaches. Very painful sting, even when stranded on sand.", "fr": "« Méduse » bleue flottante parfois sur les plages atlantiques. Piqûre très douloureuse, même échouée sur le sable."}, "aid": "sea"},
+    {"title": "Trachinus draco", "en": "Weever fish", "fr": "Vive", "level": "caution",
+     "why": {"en": "Small fish hidden in sand at the beach. Its spines cause intense pain when stepped on.", "fr": "Petit poisson caché dans le sable des plages. Ses épines causent une douleur intense si on marche dessus."}, "aid": "spine"},
+    {"title": "Barbary macaque", "en": "Barbary macaque", "fr": "Magot (macaque de Barbarie)", "level": "caution",
+     "why": {"en": "Monkeys of the Middle Atlas cedar forests (Ifrane, Azrou). Endangered: do not feed. Can bite or snatch bags.", "fr": "Singes des forêts de cèdres du Moyen Atlas (Ifrane, Azrou). Espèce en danger : ne pas nourrir. Peuvent mordre ou arracher les sacs."}, "aid": "bite"},
+    {"title": "Wild boar", "en": "Wild boar", "fr": "Sanglier", "level": "caution",
+     "why": {"en": "Common in forests. Dangerous if cornered or with young.", "fr": "Courant dans les forêts. Dangereux s'il est acculé ou avec ses petits."}, "aid": "big"},
+    {"title": "Rabies", "en": "Stray dogs and cats: rabies", "fr": "Chiens et chats errants : rage", "level": "danger",
+     "why": {"en": "Rabies exists in Morocco and is almost always fatal once symptoms start. Any bite or scratch from a stray animal needs a doctor the same day.", "fr": "La rage existe au Maroc et est presque toujours mortelle une fois les symptômes apparus. Toute morsure ou griffure d'animal errant : médecin le jour même."}, "aid": "bite"}
+  ]
+}
