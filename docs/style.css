@@ -94,7 +94,7 @@ a{color:var(--acc)}
 .pick-grid button{border-radius:14px;overflow:hidden;background:var(--panel2);border:2px solid transparent;text-align:left;font-size:12px}
 .pick-grid button.on{border-color:var(--acc)}
 .pick-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#222}
-.pick-grid span{display:block;padding:6px 8px;text-transform:capitalize}
+.pick-grid span{display:block;padding:6px 8px}
 .pick-grid em{color:var(--mut);font-style:normal}
 
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:calc(env(safe-area-inset-top) + 61px);z-index:2;padding:4px 0 10px;background:var(--bg)}
@@ -139,7 +139,7 @@ a{color:var(--acc)}
 .list{display:flex;flex-direction:column;gap:10px;padding:14px 16px 40px}
 .row{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;width:100%}
 .row img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#222;flex:none}
-.row b{display:block;text-transform:capitalize}
+.row b{display:block}
 .row small{color:var(--mut)}
 .row .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-left:auto}
 .pack-body{padding:0 0 30px}
@@ -191,3 +191,13 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
 .near > b{display:block;margin-bottom:8px}
 .gallery a{position:relative;display:block}
 .gallery a small{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font-size:10px;background:#000a;border-radius:0 0 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fact.wide{grid-column:1 / -1}
+.fact a{color:var(--acc);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.stats div{background:var(--panel2);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats small{color:var(--mut);font-size:11px;line-height:1.2;display:block}
+.ocr{white-space:pre-wrap;background:var(--panel2);border-radius:12px;padding:10px 12px;font:13px/1.4 ui-monospace,monospace;max-height:180px;overflow:auto;margin-bottom:14px}
+a.chip{color:var(--tx);text-decoration:none}
+.osm{width:100%;height:220px;border:0;border-radius:14px;background:#223}
+.call a.go{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#05070d}

@@ -1,5 +1,5 @@
 // ThirdEye service worker: app + AI model work offline; Wikipedia answers are kept for offline use.
-const APP = 'te-app-v2', WIKI = 'te-wiki';
+const APP = 'te-app-v3', WIKI = 'te-wiki';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'manifest.json', 'icons/icon.svg', 'data/danger.json', 'data/morocco.json',
   'vendor/transformers.min.js', 'vendor/ort-wasm-simd-threaded.jsep.mjs',
   'models/convnext-tiny-224/config.json', 'models/convnext-tiny-224/preprocessor_config.json'];

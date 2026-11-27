@@ -16,7 +16,7 @@ const store = {
 /* ---------------- language ---------------- */
 const T = {
   en: {
-    hint: 'Point at an animal or object, then tap the button', precise: 'Precise mode', noCam: 'Camera not available. Pick a photo instead.',
+    hint: 'Point at anything: object, place, product, plant, animal, art, text', precise: 'Precise mode', noCam: 'Camera not available. Pick a photo instead.',
     pickTitle: 'Not sure. Which one looks like yours?', tKey: 'Essentials', tSafe: 'Safety', tStory: 'Story', tWhere: 'Where', tPics: 'Photos', tSrc: 'Sources',
     histTitle: 'Saved on this phone', packTitle: 'Morocco travel pack', packIntro: 'Works without internet once saved. Tap a number to call.',
     packSave: 'Save pack for offline', emergency: 'Emergency numbers', dangerAnimals: 'Animals to know', settings: 'Settings',
@@ -32,7 +32,14 @@ const T = {
     licence: 'Wikipedia text is CC BY-SA. Always check with locals or a doctor in an emergency.', saved: 'Saved on this phone', offline: 'Offline: showing saved info',
     noInfo: 'No Wikipedia article found.', needKey: 'Add your Google Vision key in Settings to search the web. Using the offline backup.', searchFail: 'Web search failed, using offline backup',
     modeWeb: 'Web search on', modeOff: 'No internet: offline backup', modeNoKey: 'Add Google Vision key (tap here)', step1: 'Searching the web for your photo…', step2: 'Checking sources…',
-    noMatch: 'No match found on the web.', checksAgree: 'checks agree', yourPick: 'Your choice', tWhy: 'Why?', tTree: 'Family', group: 'group', ruleFor: 'rule for',
+    noMatch: 'No match found on the web.', checksAgree: 'checks agree', yourPick: 'Your choice', tWhy: 'Investigate', tTree: 'Family', group: 'group', ruleFor: 'rule for',
+    evLandmark: 'Recognised as a known landmark', evLogo: 'Its logo is in the photo', evText: 'Text in the photo mentions it',
+    stExact: 'sites with this exact photo', stPages: 'pages with this photo', stSocial: 'social posts', exactYes: 'This exact photo is already online: it is not original, or it was shared.', exactNo: 'No exact copy found online: this photo looks original.',
+    textTitle: 'Text in the photo', shops: 'Shops and prices', digMore: 'Dig further', news: 'News', mapTitle: 'Map', fromYou: 'from you', goThere: 'Directions',
+    privTitle: 'A person', privText: 'ThirdEye does not identify people from photos, to protect their privacy. Try it on objects, places, products, animals, plants, art or text.',
+    fIs: 'What it is', fMaker: 'Made by', fBrand: 'Brand', fDeveloper: 'Developer', fCreator: 'Created by', fArchitect: 'Architect', fAuthor: 'Author', fFounder: 'Founded by', fCreated: 'Created',
+    fOpened: 'Opened', fPublished: 'Published', fCountry: 'Country', fLocated: 'Located in', fHQ: 'Headquarters', fMaterial: 'Made of', fStyle: 'Style', fGenre: 'Genre', fOwner: 'Owner',
+    fPopulation: 'Population', fWidth: 'Width', fWebsite: 'Official website',
     evVision: 'Google found this name for matching photos', evPages: 'Named on web pages showing this photo', evBest: "Google's best guess agrees", evTree: 'Its own family was also found',
     evInat: 'Real sightings on iNaturalist', evInatMiss: 'Not found on iNaturalist', evWiki: 'Has a Wikipedia article', whyTitle: 'Why we think so', googleSaid: 'Google best guess',
     otherNames: 'Other names found', social: 'On social media', pagesTitle: 'Pages with this photo', treeTitle: 'Family tree', noTree: 'No family tree (not a living thing, or unknown).',
@@ -42,7 +49,7 @@ const T = {
     alsoMaybe: 'Could also be', lookalikes: 'Look-alikes', cleared: 'Cleared', iucn: { LC: 'Least concern', NT: 'Near threatened', VU: 'Vulnerable', EN: 'Endangered', CR: 'Critically endangered', EW: 'Extinct in the wild', EX: 'Extinct', DD: 'Data deficient' },
   },
   fr: {
-    hint: 'Visez un animal ou un objet, puis appuyez sur le bouton', precise: 'Mode précis', noCam: 'Caméra indisponible. Choisissez une photo.',
+    hint: 'Visez n\'importe quoi : objet, lieu, produit, plante, animal, œuvre, texte', precise: 'Mode précis', noCam: 'Caméra indisponible. Choisissez une photo.',
     pickTitle: 'Pas sûr. Lequel ressemble au vôtre ?', tKey: 'Essentiel', tSafe: 'Sécurité', tStory: 'Histoire', tWhere: 'Où', tPics: 'Photos', tSrc: 'Sources',
     histTitle: 'Enregistré sur ce téléphone', packTitle: 'Pack voyage Maroc', packIntro: 'Fonctionne sans internet une fois enregistré. Touchez un numéro pour appeler.',
     packSave: 'Enregistrer pour hors-ligne', emergency: "Numéros d'urgence", dangerAnimals: 'Animaux à connaître', settings: 'Réglages',
@@ -58,7 +65,14 @@ const T = {
     licence: 'Texte Wikipédia sous CC BY-SA. En urgence, vérifiez toujours auprès des habitants ou d\'un médecin.', saved: 'Enregistré sur ce téléphone', offline: 'Hors-ligne : infos enregistrées',
     noInfo: 'Aucun article Wikipédia trouvé.', needKey: 'Ajoutez votre clé Google Vision dans Réglages pour chercher sur le web. Secours hors-ligne utilisé.', searchFail: 'Recherche web en échec, secours hors-ligne utilisé',
     modeWeb: 'Recherche web activée', modeOff: 'Pas d\'internet : secours hors-ligne', modeNoKey: 'Ajoutez la clé Google Vision (touchez ici)', step1: 'Recherche de votre photo sur le web…', step2: 'Vérification des sources…',
-    noMatch: 'Aucune correspondance sur le web.', checksAgree: 'vérifications d\'accord', yourPick: 'Votre choix', tWhy: 'Pourquoi ?', tTree: 'Famille', group: 'groupe', ruleFor: 'règle pour',
+    noMatch: 'Aucune correspondance sur le web.', checksAgree: 'vérifications d\'accord', yourPick: 'Votre choix', tWhy: 'Enquête', tTree: 'Famille', group: 'groupe', ruleFor: 'règle pour',
+    evLandmark: 'Reconnu comme un lieu célèbre', evLogo: 'Son logo est sur la photo', evText: 'Le texte de la photo le mentionne',
+    stExact: 'sites avec cette photo exacte', stPages: 'pages avec cette photo', stSocial: 'posts sur les réseaux', exactYes: 'Cette photo exacte est déjà en ligne : elle n\'est pas originale, ou a été partagée.', exactNo: 'Aucune copie exacte en ligne : la photo semble originale.',
+    textTitle: 'Texte dans la photo', shops: 'Boutiques et prix', digMore: 'Creuser plus', news: 'Actualités', mapTitle: 'Carte', fromYou: 'de vous', goThere: 'Itinéraire',
+    privTitle: 'Une personne', privText: 'ThirdEye n\'identifie pas les personnes sur les photos, pour protéger leur vie privée. Essayez sur des objets, lieux, produits, animaux, plantes, œuvres ou textes.',
+    fIs: 'Ce que c\'est', fMaker: 'Fabriqué par', fBrand: 'Marque', fDeveloper: 'Développeur', fCreator: 'Créé par', fArchitect: 'Architecte', fAuthor: 'Auteur', fFounder: 'Fondé par', fCreated: 'Création',
+    fOpened: 'Ouverture', fPublished: 'Publication', fCountry: 'Pays', fLocated: 'Situé à', fHQ: 'Siège', fMaterial: 'Matériau', fStyle: 'Style', fGenre: 'Genre', fOwner: 'Propriétaire',
+    fPopulation: 'Population', fWidth: 'Largeur', fWebsite: 'Site officiel',
     evVision: 'Google a trouvé ce nom pour des photos semblables', evPages: 'Nommé sur des pages qui montrent cette photo', evBest: 'La meilleure supposition de Google est d\'accord', evTree: 'Sa propre famille a aussi été trouvée',
     evInat: 'Observations réelles sur iNaturalist', evInatMiss: 'Introuvable sur iNaturalist', evWiki: 'A un article Wikipédia', whyTitle: 'Pourquoi on le pense', googleSaid: 'Supposition de Google',
     otherNames: 'Autres noms trouvés', social: 'Sur les réseaux sociaux', pagesTitle: 'Pages avec cette photo', treeTitle: 'Arbre de famille', noTree: 'Pas d\'arbre de famille (pas un être vivant, ou inconnu).',
@@ -195,7 +209,7 @@ function labelToTitle(label) {
   if (bin) return bin;
   return parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
 }
-const cap1 = (x) => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;
+const cap1 = (x) => (x && !/^[a-z]+[A-Z0-9]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x); // keep 'iPhone', 'eBay'
 const prettyLabel = (label) => cap1(label.split(',')[0].trim());
 const isAnimalIdx = (i) => i >= 0 && i <= 397;
 
@@ -226,10 +240,16 @@ function sections(text, re) {
   }
   return out;
 }
-const STORY_RE = { en: /relationship with humans|human|culture|history|mytholog|folklore|domesticat|symbol|religion|in art|etymology|uses/i, fr: /histoire|culture|mytholog|homme|humain|symbol|domestication|religion|étymologie|art|légende|utilisation/i };
+const STORY_RE = { en: /relationship with humans|human|culture|history|mytholog|folklore|domesticat|symbol|religion|in art|etymology|uses|background|development|design|construction|architecture|production|reception|legacy|origin/i, fr: /histoire|culture|mytholog|homme|humain|symbol|domestication|religion|étymologie|art|légende|utilisation|conception|construction|architecture|production|réception|héritage|origine/i };
 const WHERE_RE = { en: /distribution|habitat|range|ecology/i, fr: /répartition|habitat|distribution|écologie|aire/i };
 const DANGER_RE = { en: /venom|toxic|bite|sting|danger|attack|poison/i, fr: /venin|toxi|morsure|piqûre|danger|attaque|poison/i };
 
+const GEN_FACTS = [
+  ['P31', 'fIs', 'item'], ['P176', 'fMaker', 'item'], ['P1716', 'fBrand', 'item'], ['P178', 'fDeveloper', 'item'], ['P170', 'fCreator', 'item'], ['P84', 'fArchitect', 'item'],
+  ['P50', 'fAuthor', 'item'], ['P112', 'fFounder', 'item'], ['P571', 'fCreated', 'time'], ['P1619', 'fOpened', 'time'], ['P577', 'fPublished', 'time'], ['P17', 'fCountry', 'item'],
+  ['P131', 'fLocated', 'item'], ['P159', 'fHQ', 'item'], ['P186', 'fMaterial', 'item'], ['P149', 'fStyle', 'item'], ['P136', 'fGenre', 'item'], ['P127', 'fOwner', 'item'],
+  ['P1082', 'fPopulation', 'qty'], ['P2049', 'fWidth', 'qty'], ['P856', 'fWebsite', 'url'],
+];
 async function loadInfo(enTitle) {
   let s = await summary('en', enTitle);
   if (!s) { const alt = await searchTitle('en', enTitle); if (alt) s = await summary('en', alt); }
@@ -250,6 +270,24 @@ async function loadInfo(enTitle) {
   try { const m = await jget(wikiRest('en', s.title, 'media-list'));
     gallery = m.items.filter((i) => i.type === 'image' && i.srcset?.length && !/\.svg/i.test(i.title)).slice(0, 8).map((i) => ({ src: 'https:' + i.srcset[0].src, title: i.title })); } catch {}
   const iucn = IUCN[claimVal(claims, 'P141')?.id];
+  // general facts for any kind of thing (who made it, when, where, website...)
+  const itemProps = GEN_FACTS.filter((f) => f[2] === 'item');
+  const ids = [...new Set(itemProps.flatMap(([p]) => (claims[p] || []).slice(0, 3).map((c) => c.mainsnak?.datavalue?.value?.id).filter(Boolean)))].slice(0, 45);
+  let labels = {};
+  if (ids.length) try { const L = await jget(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=labels&languages=${lang}|en&format=json&origin=*`);
+    labels = Object.fromEntries(Object.entries(L.entities).map(([k, e]) => [k, e.labels?.[lang]?.value || e.labels?.en?.value || k])); } catch {}
+  const general = [];
+  for (const [p, key, type] of GEN_FACTS) {
+    const vals = (claims[p] || []).filter((c) => c.rank !== 'deprecated').slice(0, 3).map((c) => c.mainsnak?.datavalue?.value).filter((v) => v != null);
+    if (!vals.length) continue;
+    let txt = '';
+    if (type === 'item') txt = vals.map((v) => labels[v.id]).filter(Boolean).join(', ');
+    else if (type === 'time') { const m = String(vals[0].time || '').match(/^([+-]\d+)-(\d\d)-(\d\d)/); if (m) txt = (+m[1] < 0 ? -m[1] + ' BC' : String(+m[1])) + (vals[0].precision >= 11 ? `-${m[2]}-${m[3]}` : ''); }
+    else if (type === 'url') txt = vals[0];
+    else if (type === 'qty') txt = qty(claims, p);
+    if (txt) general.push({ key, txt, type });
+  }
+  const coordV = claimVal(claims, 'P625');
   const rangeMap = claimVal(claims, 'P181');
   const data = {
     enTitle: s.title, qid,
@@ -261,7 +299,7 @@ async function loadInfo(enTitle) {
     sci: typeof claimVal(claims, 'P225') === 'string' ? claimVal(claims, 'P225') : '',
     facts: { size: qty(claims, 'P2043'), weight: qty(claims, 'P2067'), life: qty(claims, 'P2250'), height: qty(claims, 'P2048') },
     iucn, rangeMap: typeof rangeMap === 'string' ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(rangeMap)}?width=640` : null,
-    gallery,
+    gallery, general, coord: coordV?.latitude != null ? { lat: coordV.latitude, lng: coordV.longitude } : null,
   };
   return data;
 }
@@ -300,6 +338,7 @@ async function identify(dataUrl) {
       const d = await decide(web, { lang, geo: await geoP, rules: DANGER.rules || [] });
       document.body.classList.remove('scanning');
       if (d.winner) { current.d = slimDecision(d); return choose(candToChoice(d.winner)); }
+      if (d.privacy) return showPrivacy();
       toast(t('noMatch'), 4000);
     } catch (e) { toast(t('searchFail') + ' (' + String(e.message || e).slice(0, 80) + ')', 5000); }
   } else if (!key) toast(t('needKey'), 4000);
@@ -313,12 +352,29 @@ async function identify(dataUrl) {
 }
 // keep only what we need to show and save
 function slimDecision(d) {
-  const c = (x) => x && ({ qid: x.qid, name: x.name, label: x.label, sci: x.sci, enTitle: x.enTitle, score: x.score, confidence: x.confidence, checks: x.checks, checksMax: x.checksMax, ev: x.ev, tree: x.tree, alias: x.alias, isParentOf: x.isParentOf });
-  return { winner: c(d.winner), cands: d.cands.map(c), inat: d.inat, danger: d.danger, best: d.best,
-    pages: d.pages.slice(0, 12).map((p) => ({ url: p.url, title: (p.pageTitle || '').replace(/<[^>]+>/g, '') })),
-    social: (d.social || []).slice(0, 8).map((p) => ({ url: p.url, title: (p.pageTitle || '').replace(/<[^>]+>/g, '') })), similar: d.similar };
+  const c = (x) => x && ({ qid: x.qid, name: x.name, label: x.label, sci: x.sci, enTitle: x.enTitle, score: x.score, confidence: x.confidence, checks: x.checks, ev: x.ev, tree: x.tree, alias: x.alias,
+    isParentOf: x.isParentOf, generic: x.generic, kind: x.kind, coord: x.coord });
+  const pg = (list, n) => (list || []).slice(0, n).map((p) => ({ url: p.url, title: (p.pageTitle || '').replace(/<[^>]+>/g, ''), exact: !!(p.fullMatchingImages || []).length }));
+  return { winner: c(d.winner), cands: d.cands.map(c), inat: d.inat, danger: d.danger, best: d.best, pages: pg(d.pages, 12), social: pg(d.social, 8), shops: pg(d.shops, 8),
+    similar: d.similar, text: (d.text || '').slice(0, 1500), exact: d.exact, exactPages: d.exactPages, landmarks: d.landmarks, logos: d.logos, personSeen: d.personSeen };
 }
-const candToChoice = (c) => ({ source: 'web', qid: c.qid, title: c.enTitle || c.name, name: cap1(c.label || c.name), sci: c.sci, score: c.confidence ?? 0 });
+function showPrivacy() {
+  current.choice = { source: 'privacy', name: t('privTitle'), score: 0, title: '' };
+  $('#resName').textContent = t('privTitle'); $('#resSci').textContent = '';
+  $('#ringTxt').textContent = '🔒'; $('#sureTxt').textContent = t('privTitle'); $('#sureWho').textContent = '';
+  $$('.card').forEach((c) => (c.innerHTML = ''));
+  $('#t-key').innerHTML = `<div class="warn">${t('privText')}</div>`;
+  applyTabs('privacy');
+}
+const candToChoice = (c) => ({ source: 'web', qid: c.qid, title: c.enTitle || c.name, name: cap1(c.label || c.name), sci: c.sci, kind: c.kind, score: c.confidence ?? 0 });
+// show only the tabs that make sense for this kind of thing
+const TABS_BY_KIND = { living: ['t-key', 't-safe', 't-why', 't-tree', 't-where', 't-story', 't-pics', 't-src'], place: ['t-key', 't-why', 't-where', 't-story', 't-pics', 't-src'],
+  thing: ['t-key', 't-why', 't-story', 't-pics', 't-src'], privacy: ['t-key'] };
+function applyTabs(kind) {
+  const on = new Set(TABS_BY_KIND[kind] || TABS_BY_KIND.living);
+  $$('#tabs button').forEach((b) => b.classList.toggle('hidden', !on.has(b.dataset.tab)));
+  $$('.card').forEach((c) => c.classList.toggle('hidden', !on.has(c.id)));
+}
 
 async function choose(choice) {
   current.choice = choice;
@@ -341,7 +397,7 @@ function dangerFor(choice) {
   if (choice.source === 'web') {
     const d = current.d?.danger;
     const cand = current.d?.cands.find((x) => x.qid === choice.qid) || {};
-    const living = cand.sci || (cand.tree || []).length;
+    const living = cand.kind === 'living' || cand.sci;
     if (d) return { level: d.level, why: d.why, aid: d.aid, checked: true, matched: d.matched };
     return living ? { level: 'unknown', why: { en: T.en.noDanger, fr: T.fr.noDanger }, checked: true, nolist: true } : { level: 'none', object: true };
   }
@@ -357,7 +413,7 @@ function resetResult(photo) {
   $('#userPhoto').src = photo; $('#userPhoto').classList.remove('hidden'); $('#heroImg').removeAttribute('src'); $('#heroBg').style.backgroundImage = `url(${photo})`;
   $('#dangerBadge').textContent = ''; $('#dangerBadge').className = 'badge'; $('#resSci').textContent = '';
   $('#pick').classList.add('hidden'); $('#ringTxt').textContent = '–'; $('#ringFg').style.strokeDasharray = '0 100'; $('#sureTxt').textContent = '…'; $('#sureWho').textContent = '';
-  resetCards(); selectTab('t-key', false);
+  resetCards(); applyTabs('living'); selectTab('t-key', false);
 }
 function resetCards() { $$('.card').forEach((c) => (c.innerHTML = '<div class="skel"></div>')); $('#heroImg').removeAttribute('src'); }
 function sureWord(score) { return score >= 0.6 ? t('sure') : score >= 0.3 ? t('probably') : t('notSure'); }
@@ -368,13 +424,13 @@ function renderTrust() {
   $('#ringFg').style.stroke = ch.score >= 0.6 ? 'var(--grn)' : ch.score >= 0.3 ? 'var(--org)' : 'var(--red)';
   $('#sureTxt').textContent = sureWord(ch.score);
   const w = current.d?.winner;
-  $('#sureWho').textContent = ch.source === 'web' ? (w && ch.qid === w.qid ? `${w.checks}/${w.checksMax} ${t('checksAgree')}` : t('yourPick')) : ch.source === 'phone' ? t('byPhone') : t('checked');
+  $('#sureWho').textContent = ch.source === 'web' ? (w && ch.qid === w.qid ? `${w.checks} ${t('checksAgree')}` : t('yourPick')) : ch.source === 'phone' ? t('byPhone') : t('checked');
   const showPick = ch.source === 'web' ? (current.d?.winner?.confidence ?? 1) < 0.6 && current.d.cands.length > 1 : ch.source === 'phone' && current.guesses[0]?.score < 0.6;
   if (showPick) renderPick(); else $('#pick').classList.add('hidden');
 }
 async function renderPick() {
   const opts = current.d && current.choice.source === 'web'
-    ? current.d.cands.filter((c) => !(c.isParentOf || []).length).slice(0, 3).map(candToChoice)
+    ? current.d.cands.filter((c) => !c.generic).slice(0, 3).map(candToChoice)
     : current.guesses.slice(0, 3).map((g) => ({ source: 'phone', idx: g.idx, title: labelToTitle(g.label), name: prettyLabel(g.label), score: g.score }));
   if (opts.length < 2) return $('#pick').classList.add('hidden');
   const grid = $('#pickGrid'); $('#pick').classList.remove('hidden');
@@ -386,8 +442,11 @@ async function renderPick() {
   }));
   opts.forEach(async (o, i) => { const s = await summary('en', o.title); const img = grid.querySelector(`[data-i="${i}"] img`); if (s?.thumbnail && img) img.src = s.thumbnail.source; });
 }
+function distKm(a, b) { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(x))).toLocaleString(lang); }
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const EVTXT = (e) => ({
+  landmark: t('evLandmark'), logo: t('evLogo'), text: t('evText'),
   vision: t('evVision'), pages: `${t('evPages')} (${e.n})`, best: t('evBest'), tree: `${t('evTree')}: ${(e.names || []).join(', ')}`,
   inat: `${t('evInat')} (${(e.obs || 0).toLocaleString(lang)})`, 'inat-miss': t('evInatMiss'), wiki: t('evWiki'),
 }[e.k]);
@@ -396,6 +455,9 @@ function renderResult() {
   const { info, danger, choice } = current;
   const d = current.d; const cand = d?.cands.find((x) => x.qid === choice.qid);
   const P = info ? (info.page[lang] || info.page.en) : null;
+  const kind = choice.kind || cand?.kind || (choice.source === 'phone' ? (isAnimalIdx(choice.idx) ? 'living' : 'thing') : 'living');
+  const coord = info?.coord || cand?.coord || null;
+  applyTabs(kind === 'thing' && coord ? 'place' : kind);
   if (info?.image) { $('#heroImg').src = info.image; $('#heroBg').style.backgroundImage = `url(${info.image})`; }
   $('#resName').textContent = cap1(lang === 'fr' && info?.page?.fr ? info.page.fr.title : (d?.inat?.common && choice.source === 'web' ? d.inat.common : choice.name));
   $('#resSci').textContent = info?.sci || choice.sci || P?.desc || '';
@@ -407,7 +469,8 @@ function renderResult() {
   const factHtml = [['size', f.size], ['weight', f.weight], ['height', f.height], ['life', f.life]].filter((x) => x[1])
     .map(([k, v]) => `<div class="fact"><small>${t(k)}</small><b>${esc(v)}</b></div>`).join('');
   const iucnHtml = info?.iucn ? `<div class="fact"><small>${t('status')} (IUCN)</small><b><span class="iucn" style="background:${IUCN_COLOR[info.iucn]};color:#05070d">${info.iucn}</span> ${esc(t('iucn')[info.iucn])}</b></div>` : '';
-  const obsHtml = d?.inat?.found ? `<div class="fact"><small>${t('sightings')}</small><b>${d.inat.obs.toLocaleString(lang)}</b></div>` : '';
+  const obsHtml = (d?.inat?.found ? `<div class="fact"><small>${t('sightings')}</small><b>${d.inat.obs.toLocaleString(lang)}</b></div>` : '') +
+    (info?.general || []).filter((g) => kind !== 'living' || g.key !== 'fIs').map((g) => `<div class="fact${g.type === 'url' || g.txt.length > 28 ? ' wide' : ''}"><small>${t(g.key)}</small><b>${g.type === 'url' ? `<a href="${esc(g.txt)}" target="_blank" rel="noopener">${esc(host(g.txt))} ↗</a>` : esc(g.txt)}</b></div>`).join('');
   $('#t-key').innerHTML = P ? `
     <h3>${esc(P.desc || t('tKey'))}</h3>
     <p class="lead">${esc(P.extract)}</p>
@@ -428,14 +491,30 @@ function renderResult() {
   // why we think so (evidence)
   if (d) {
     const ev = (cand?.ev || []).map((e) => `<li class="${e.w > 0 ? 'ok' : e.k === 'inat-miss' ? 'bad' : ''}">${e.w > 0 ? '✔' : e.k === 'inat-miss' ? '✖' : '•'} ${esc(EVTXT(e))}</li>`).join('');
-    const others = d.cands.filter((c) => c.qid !== choice.qid).slice(0, 5).map((c) => `<span class="chip">${esc(cap1(c.label || c.name))} <em>${(c.isParentOf || []).length ? t('group') : Math.round((c.score / d.cands[0].score) * 100) + '%'}</em></span>`).join('');
+    const others = d.cands.filter((c) => c.qid !== choice.qid).slice(0, 5).map((c) => `<span class="chip">${esc(cap1(c.label || c.name))} <em>${c.generic ? t('group') : Math.round((c.score / d.cands[0].score) * 100) + '%'}</em></span>`).join('');
     const pg = d.pages.slice(0, 8).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || host(p.url))}</a><small>${esc(host(p.url))}</small></li>`).join('');
     const so = (d.social || []).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || host(p.url))}</a><small>${esc(host(p.url))}</small></li>`).join('');
-    $('#t-why').innerHTML = `<h3>${t('whyTitle')}</h3><ul class="ev">${ev}</ul>
+    const sh = (d.shops || []).map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || host(p.url))}</a><small>${esc(host(p.url))}</small></li>`).join('');
+    const q = encodeURIComponent(choice.name);
+    $('#t-why').innerHTML = `<div class="stats">
+        <div><b>${d.exact ? d.exactPages || d.exact : 0}</b><small>${t('stExact')}</small></div>
+        <div><b>${d.pages.length}</b><small>${t('stPages')}</small></div>
+        <div><b>${(d.social || []).length}</b><small>${t('stSocial')}</small></div></div>
+      <p class="muted small">${d.exact ? t('exactYes') : t('exactNo')}</p>
+      <h3>${t('whyTitle')}</h3><ul class="ev">${ev}</ul>
       ${d.best?.length ? `<p class="muted small">${t('googleSaid')}: « ${esc(d.best.join(', '))} »</p>` : ''}
+      ${d.text ? `<h3>${t('textTitle')}</h3><pre class="ocr">${esc(d.text)}</pre>` : ''}
       ${others ? `<h3>${t('otherNames')}</h3><div class="chips">${others}</div>` : ''}
       ${so ? `<h3>${t('social')}</h3><ul class="links">${so}</ul>` : ''}
-      ${pg ? `<h3>${t('pagesTitle')}</h3><ul class="links">${pg}</ul>` : ''}`;
+      ${sh ? `<h3>${t('shops')}</h3><ul class="links">${sh}</ul>` : ''}
+      ${pg ? `<h3>${t('pagesTitle')}</h3><ul class="links">${pg}</ul>` : ''}
+      <h3>${t('digMore')}</h3><div class="chips">
+        <a class="chip" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google</a>
+        <a class="chip" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a>
+        <a class="chip" href="https://www.reddit.com/search/?q=${q}" target="_blank" rel="noopener">Reddit</a>
+        <a class="chip" href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener">${t('news')}</a>
+        <a class="chip" href="https://www.tiktok.com/search?q=${q}" target="_blank" rel="noopener">TikTok</a>
+        <a class="chip" href="https://www.instagram.com/explore/tags/${encodeURIComponent(choice.name.replace(/\s+/g, '').toLowerCase())}/" target="_blank" rel="noopener">Instagram</a></div>`;
   } else {
     $('#t-why').innerHTML = `<div class="warn">${t('offlineMode')}</div>` + (current.guesses.length ? `<ul class="ev">${current.guesses.slice(0, 4).map((g) => `<li>• ${esc(prettyLabel(g.label))} ${Math.round(g.score * 100)}%</li>`).join('')}</ul>` : '');
   }
@@ -450,7 +529,10 @@ function renderResult() {
   const nearHtml = inat?.found ? `<div class="near"><b>${inat.near != null ? (inat.near ? `${inat.near.toLocaleString(lang)} ${t('nearSeen')}` : t('nearNone')) : t('nearNoGeo')}</b>
       ${inat.nearPhotos?.length ? `<div class="gallery">${inat.nearPhotos.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.src)}" alt="" loading="lazy"><small>${esc(o.place || '')} ${esc(o.date || '')}</small></a>`).join('')}</div>` : ''}
       <a class="more" href="${esc(inat.url)}" target="_blank" rel="noopener">iNaturalist ↗</a></div>` : '';
-  $('#t-where').innerHTML = (nearHtml + (info?.rangeMap ? `<h3>${t('rangeMap')}</h3><img class="map" src="${esc(info.rangeMap)}" alt="range map" loading="lazy">` : '') +
+  const placeHtml = coord ? `<h3>${t('mapTitle')}</h3><iframe class="osm" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${coord.lng - 0.02},${coord.lat - 0.012},${coord.lng + 0.02},${coord.lat + 0.012}&marker=${coord.lat},${coord.lng}"></iframe>
+    <p class="muted small">${coord.lat.toFixed(4)}, ${coord.lng.toFixed(4)}${geoCache ? ` · ${t('fromYou')} ${distKm(geoCache, coord)} km` : ''}</p>
+    <div class="call"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${coord.lat},${coord.lng}" target="_blank" rel="noopener">🧭 ${t('goThere')}</a></div>` : '';
+  $('#t-where').innerHTML = (placeHtml + nearHtml + (info?.rangeMap ? `<h3>${t('rangeMap')}</h3><img class="map" src="${esc(info.rangeMap)}" alt="range map" loading="lazy">` : '') +
     (P?.where?.length ? P.where.map((s) => `<div class="story-sec"><h4>${esc(s.head)}</h4><p>${esc(s.body)}</p></div>`).join('') : '')) || `<p class="muted">${t('noMap')}</p>`;
 
   // story
@@ -479,7 +561,7 @@ function selectTab(id, scroll = true) {
 $$('#tabs button').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab)));
 $('#cards').addEventListener('scroll', () => {
   clearTimeout(selectTab._t); selectTab._t = setTimeout(() => {
-    const c = $('#cards'); const i = Math.round(c.scrollLeft / c.clientWidth); const card = c.children[i]; if (card) selectTab(card.id, false);
+    const c = $('#cards'); const vis = [...c.children].filter((x) => !x.classList.contains('hidden')); const card = vis.reduce((best, x) => Math.abs(x.offsetLeft - c.offsetLeft - c.scrollLeft) < Math.abs(best.offsetLeft - c.offsetLeft - c.scrollLeft) ? x : best, vis[0]); if (card) selectTab(card.id, false);
   }, 80);
 });
 
