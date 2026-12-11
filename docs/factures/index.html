@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factures</title>
+<meta name="theme-color" content="#0f6b4f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="backBtn" class="icon hidden" aria-label="Retour">‹</button>
+  <h1 id="title">Factures</h1>
+  <button id="setBtn" class="icon" aria-label="Réglages">⚙</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="v-home" class="view">
+    <div class="big-actions">
+      <label class="btn big primary">📷 Photographier une facture
+        <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <div class="row2">
+        <label class="btn">🖼 Galerie<input id="galIn" type="file" accept="image/*" hidden></label>
+        <button id="manualBtn" class="btn">✍️ Saisir à la main</button>
+      </div>
+      <p id="keyHint" class="hint hidden">Pour lire l'écriture, ajoutez votre clé Google une seule fois dans <a href="#" id="keyLink">Réglages</a>. Sans clé, vous pouvez saisir à la main.</p>
+    </div>
+
+    <div class="owed card">
+      <div>Total à recevoir</div>
+      <div id="owedAll" class="money big-num">0</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="clients">Clients</button>
+      <button class="tab" data-tab="invoices">Factures</button>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Chercher un nom…">
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="hint center hidden">Aucune facture pour l'instant. Prenez une photo d'une facture pour commencer.</p>
+  </section>
+
+  <!-- READING -->
+  <section id="v-read" class="view hidden">
+    <img id="readImg" class="read-img" alt="">
+    <div class="center"><div class="spinner"></div><p id="readMsg">Lecture de l'écriture…</p></div>
+  </section>
+
+  <!-- REVIEW / EDIT -->
+  <section id="v-edit" class="view hidden">
+    <div id="photoBox" class="photo-box hidden"><img id="editImg" alt="Photo de la facture"><span>Toucher pour agrandir</span></div>
+    <div id="verdict" class="verdict hidden"></div>
+
+    <label class="field">Nom du client
+      <input id="fBuyer" list="clientNames" autocomplete="off" placeholder="ex. Ahmed Alami">
+    </label>
+    <datalist id="clientNames"></datalist>
+    <div id="matchChip" class="chip hidden"></div>
+
+    <div class="row2">
+      <label class="field">Date<input id="fDate" type="date"></label>
+      <label class="field">N° facture<input id="fNum" placeholder="facultatif"></label>
+    </div>
+
+    <h3>Articles</h3>
+    <div class="items-head"><span>Qté</span><span>Article</span><span>Prix</span><span>Montant</span><span></span></div>
+    <div id="items"></div>
+    <button id="addItem" class="btn small">+ Ajouter une ligne</button>
+
+    <div class="totals card">
+      <div class="tline"><span>Somme des lignes</span><b id="sumLines" class="money">0</b></div>
+      <label class="tline"><span>TOTAL</span><input id="fTotal" class="money-in" inputmode="decimal"></label>
+      <label class="tline"><span>Déjà payé</span><input id="fPaid" class="money-in" inputmode="decimal" value="0"></label>
+      <div class="tline rest"><span>Reste à payer</span><b id="restOut" class="money">0</b></div>
+    </div>
+
+    <details class="raw"><summary>Texte lu sur la photo</summary><pre id="rawText"></pre></details>
+
+    <div class="sticky-actions">
+      <button id="saveBtn" class="btn big primary">✔ Enregistrer</button>
+    </div>
+  </section>
+
+  <!-- CLEAN DOCUMENT -->
+  <section id="v-doc" class="view hidden">
+    <div class="doc-actions">
+      <button id="printBtn" class="btn">🖨 PDF / Imprimer</button>
+      <button id="shareBtn" class="btn">📤 WhatsApp</button>
+      <button id="editBtn" class="btn">✏️ Modifier</button>
+    </div>
+    <article id="doc" class="doc"></article>
+    <div class="doc-actions">
+      <button id="photoBtn" class="btn small">Voir la photo d'origine</button>
+      <button id="delBtn" class="btn small danger">Supprimer</button>
+    </div>
+  </section>
+
+  <!-- CLIENT -->
+  <section id="v-client" class="view hidden">
+    <div class="card client-head">
+      <div id="cName" class="c-name"></div>
+      <div>Reste à payer</div>
+      <div id="cOwed" class="money big-num"></div>
+      <label class="field inline">Téléphone<input id="cPhone" type="tel" placeholder="facultatif"></label>
+    </div>
+    <div class="row2">
+      <button id="payBtn" class="btn primary">💵 Paiement reçu</button>
+      <button id="stmtShare" class="btn">📤 Envoyer le relevé</button>
+    </div>
+    <button id="stmtPrint" class="btn small wide">🖨 Relevé PDF</button>
+    <h3>Historique</h3>
+    <ul id="cList" class="list"></ul>
+    <button id="renameBtn" class="btn small wide">Renommer / fusionner ce client</button>
+    <article id="stmt" class="doc print-only"></article>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="v-set" class="view hidden">
+    <h3>Votre magasin (en-tête des factures)</h3>
+    <label class="field">Nom du magasin<input id="sShop" placeholder="ex. Épicerie Al Amal"></label>
+    <label class="field">Adresse<input id="sAddr"></label>
+    <label class="field">Téléphone<input id="sTel" type="tel"></label>
+    <label class="field">Monnaie<input id="sCur" placeholder="DH"></label>
+
+    <h3>Lecture de l'écriture</h3>
+    <p class="hint">L'app utilise Google Cloud Vision pour lire l'écriture à la main. Les 1 000 premières photos par mois sont gratuites. C'est la même clé que ThirdEye.</p>
+    <label class="field">Clé Google Cloud Vision<input id="sKey" autocomplete="off" placeholder="AIza…"></label>
+
+    <h3>Sauvegarde</h3>
+    <p class="hint">Les données restent dans ce téléphone. Faites une sauvegarde de temps en temps.</p>
+    <div class="row2">
+      <button id="bkOut" class="btn">⬇ Sauvegarder</button>
+      <label class="btn">⬆ Restaurer<input id="bkIn" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <button id="csvOut" class="btn wide">📊 Exporter pour Excel</button>
+    <div class="sticky-actions"><button id="setSave" class="btn big primary">✔ Enregistrer</button></div>
+  </section>
+</main>
+
+<dialog id="payDlg">
+  <form method="dialog">
+    <h3>Paiement reçu</h3>
+    <label class="field">Montant<input id="payAmt" inputmode="decimal" required></label>
+    <label class="field">Date<input id="payDate" type="date"></label>
+    <label class="field">Note<input id="payNote" placeholder="facultatif"></label>
+    <div class="row2"><button value="cancel" class="btn">Annuler</button><button value="ok" id="payOk" class="btn primary">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog id="photoDlg" class="photo-dlg"><form method="dialog"><img id="bigImg" alt=""><button class="btn">Fermer</button></form></dialog>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
